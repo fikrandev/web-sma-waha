@@ -1,0 +1,10 @@
+# Config & Environment files (tidak di-push)
+.env
+includes/config.php
+
+# Archives & temporary files
+*.zip
+*.log
+*.bak
+.DS_Store
+Thumbs.db
