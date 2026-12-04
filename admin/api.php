@@ -1,9 +1,13 @@
 <?php
+ob_start();
+ini_set('display_errors', '0');
+
 require_once __DIR__ . '/../includes/config.php';
 require_once __DIR__ . '/../includes/functions.php';
 requireAuthAPI();
 
-header('Content-Type: application/json');
+if (ob_get_length()) ob_clean();
+header('Content-Type: application/json; charset=utf-8');
 
 $method = $_SERVER['REQUEST_METHOD'];
 $action = $_GET['action'] ?? '';
@@ -641,9 +645,10 @@ try {
                 echo json_encode(['success' => false, 'message' => 'Action not found']);
         }
     }
-} catch (Exception $e) {
+} catch (Throwable $e) {
     if ($db->inTransaction()) $db->rollBack();
     error_log("Admin API Error: " . $e->getMessage());
+    if (ob_get_length()) ob_clean();
     http_response_code(500);
     echo json_encode(['success' => false, 'message' => 'Terjadi kesalahan pada server. Silakan coba lagi.']);
 }

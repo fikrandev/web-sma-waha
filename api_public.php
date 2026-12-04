@@ -1,22 +1,22 @@
 <?php
+ob_start();
+ini_set('display_errors', '0');
+
 require_once __DIR__ . '/includes/config.php';
 require_once __DIR__ . '/includes/functions.php';
 
-header('Content-Type: application/json');
+header('Content-Type: application/json; charset=utf-8');
 
 $action = $_GET['action'] ?? '';
 
 if ($action === 'submit_testimonial') {
     if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
-        echo json_encode(['success' => false, 'message' => 'Invalid request method.']);
-        exit;
+        json_response(['success' => false, 'message' => 'Invalid request method.'], 405);
     }
 
-    initSession();
+    safe_session_start();
     if (isset($_SESSION['last_testimonial_ts']) && (time() - $_SESSION['last_testimonial_ts']) < 5) {
-        http_response_code(429);
-        echo json_encode(['success' => false, 'message' => 'Mohon tunggu beberapa detik sebelum mengirim testimoni lagi.']);
-        exit;
+        json_response(['success' => false, 'message' => 'Mohon tunggu beberapa detik sebelum mengirim testimoni lagi.'], 429);
     }
 
     $name = trim((string)($_POST['name'] ?? ''));
@@ -25,24 +25,23 @@ if ($action === 'submit_testimonial') {
     $message = trim((string)($_POST['message'] ?? ''));
 
     if (empty($name) || empty($role) || empty($message)) {
-        echo json_encode(['success' => false, 'message' => 'Semua kolom wajib diisi.']);
-        exit;
+        json_response(['success' => false, 'message' => 'Semua kolom wajib diisi.'], 400);
     }
 
-    if (mb_strlen($name) > 100 || mb_strlen($role) > 100 || mb_strlen($message) > 1000) {
-        echo json_encode(['success' => false, 'message' => 'Panjang teks melebihi batas yang diizinkan.']);
-        exit;
+    if (safe_strlen($name) > 100 || safe_strlen($role) > 100 || safe_strlen($message) > 1000) {
+        json_response(['success' => false, 'message' => 'Panjang teks melebihi batas yang diizinkan.'], 400);
     }
 
     // Auto generate initials (max 2 chars)
     $words = explode(' ', $name);
     $initials = '';
-    foreach($words as $w) {
+    foreach ($words as $w) {
         if (!empty($w)) {
             $initials .= strtoupper($w[0]);
         }
         if (strlen($initials) >= 2) break;
     }
+    if ($initials === '') $initials = 'U';
 
     try {
         $db = getDB();
@@ -50,25 +49,26 @@ if ($action === 'submit_testimonial') {
         // Cek jumlah baris untuk sort_order
         $stmtCount = $db->query("SELECT MAX(sort_order) as max_sort FROM testimonials");
         $max_sort = $stmtCount->fetchColumn();
-        $sort_order = $max_sort ? $max_sort + 1 : 1;
+        $sort_order = $max_sort ? ((int)$max_sort + 1) : 1;
         
         // Simpan ke DB dengan is_active = 0, card_style default white
         $stmt = $db->prepare("INSERT INTO testimonials (name, initials, role, message, rating, card_style, sort_order, is_active) VALUES (?, ?, ?, ?, ?, 'white', ?, 0)");
         $stmt->execute([$name, $initials, $role, $message, $rating, $sort_order]);
-        $_SESSION['last_testimonial_ts'] = time();
+        if (session_status() === PHP_SESSION_ACTIVE) {
+            $_SESSION['last_testimonial_ts'] = time();
+        }
 
-        echo json_encode(['success' => true, 'message' => 'Terima kasih! Testimoni Anda berhasil dikirim dan akan direview oleh admin sebelum ditampilkan.']);
-    } catch(PDOException $e) {
-        echo json_encode(['success' => false, 'message' => 'Gagal mengirim testimoni. Terjadi kesalahan server.']);
+        json_response(['success' => true, 'message' => 'Terima kasih! Testimoni Anda berhasil dikirim dan akan direview oleh admin sebelum ditampilkan.']);
+    } catch (Throwable $e) {
+        error_log("Submit testimonial error: " . $e->getMessage());
+        json_response(['success' => false, 'message' => 'Gagal mengirim testimoni. Terjadi kesalahan server.'], 500);
     }
-    exit;
 }
 
 if ($action === 'get_gallery_photos') {
     $id = (int)($_GET['id'] ?? 0);
     if ($id <= 0) {
-        echo json_encode(['success' => false, 'message' => 'ID Galeri tidak valid.']);
-        exit;
+        json_response(['success' => false, 'message' => 'ID Galeri tidak valid.'], 400);
     }
     
     try {
@@ -79,25 +79,24 @@ if ($action === 'get_gallery_photos') {
         $gallery = $stmt->fetch();
         
         if (!$gallery) {
-            echo json_encode(['success' => false, 'message' => 'Galeri tidak ditemukan.']);
-            exit;
+            json_response(['success' => false, 'message' => 'Galeri tidak ditemukan.'], 404);
         }
 
         $stmtPhotos = $db->prepare("SELECT * FROM gallery_photos WHERE gallery_id = ? ORDER BY sort_order ASC, id ASC");
         $stmtPhotos->execute([$id]);
         $photos = $stmtPhotos->fetchAll();
 
-        echo json_encode([
+        json_response([
             'success' => true,
             'data' => [
                 'gallery' => $gallery,
                 'photos' => $photos
             ]
         ]);
-    } catch(PDOException $e) {
-        echo json_encode(['success' => false, 'message' => 'Terjadi kesalahan server.']);
+    } catch (Throwable $e) {
+        error_log("Get gallery photos error: " . $e->getMessage());
+        json_response(['success' => false, 'message' => 'Terjadi kesalahan server.'], 500);
     }
-    exit;
 }
 
-echo json_encode(['success' => false, 'message' => 'Action not found.']);
+json_response(['success' => false, 'message' => 'Action not found.'], 404);

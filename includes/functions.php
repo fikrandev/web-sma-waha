@@ -6,6 +6,19 @@ if (basename($_SERVER['PHP_SELF']) === 'functions.php') { http_response_code(403
 
 function sanitize($input) { return htmlspecialchars(trim((string)$input), ENT_QUOTES, 'UTF-8'); }
 
+function safe_strlen($str) {
+    $str = (string)$str;
+    return function_exists('mb_strlen') ? mb_strlen($str, 'UTF-8') : strlen($str);
+}
+
+function safe_session_start() {
+    if (function_exists('initSession')) {
+        @initSession();
+    } elseif (session_status() === PHP_SESSION_NONE) {
+        @session_start();
+    }
+}
+
 function safe_url($url, $fallback = '#') {
     $url = trim((string)$url);
     if ($url === '' || $url === '#') return $fallback;
@@ -93,8 +106,9 @@ if (!function_exists('verifyCsrfToken')) {
 }
 
 function json_response($data, $code = 200) {
+    if (ob_get_length()) ob_clean();
     http_response_code($code);
-    header('Content-Type: application/json');
+    header('Content-Type: application/json; charset=utf-8');
     echo json_encode($data);
     exit;
 }
