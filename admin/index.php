@@ -1713,7 +1713,7 @@ requireAuth();
         window.testimonialsData = [];
         function loadTestimonials() {
             $('#testimonials-list').html('<div class="col-span-3 text-center py-4 text-gray-500">Loading...</div>');
-            $.get('api.php?action=get_testimonials', function(res) {
+            $.get('api.php?action=get_testimonials&t=' + Date.now(), function(res) {
                 if(res.success) {
                     testimonialsData = res.data;
                     var html = '';
@@ -1722,21 +1722,28 @@ requireAuth();
                     } else {
                         res.data.forEach(function(item, index) {
                             var styleClass = item.card_style === 'blue' ? 'bg-royal text-white' : (item.card_style === 'gold' ? 'bg-amber-400 text-royal' : 'bg-gray-50 border border-gray-200');
+                            var itemId = parseInt(item.id, 10);
+                            var actionBtn = item.is_active == 1
+                                ? `<button onclick="toggleTestimonialStatus(${itemId}, 0)" class="flex-1 bg-amber-500 hover:bg-amber-600 text-white px-3 py-1.5 rounded-lg text-xs font-bold shadow-sm transition-colors">Sembunyikan</button>`
+                                : `<button onclick="toggleTestimonialStatus(${itemId}, 1)" class="flex-1 bg-green-600 hover:bg-green-700 text-white px-3 py-1.5 rounded-lg text-xs font-bold shadow-sm transition-colors">Posting</button>`;
                             html += `
-                            <div class="rounded-xl p-6 relative ${styleClass} group mt-4">
-                                ${item.is_active == 1 ? '<span class="absolute -top-3 left-4 bg-green-500 text-white text-[10px] px-2 py-0.5 rounded-full font-bold shadow">Aktif</span>' : '<span class="absolute -top-3 left-4 bg-yellow-500 text-white text-[10px] px-2 py-0.5 rounded-full font-bold shadow">Menunggu Persetujuan</span>'}
-                                <div class="absolute top-4 right-4 flex gap-2 opacity-0 group-hover:opacity-100 transition-opacity">
-                                    <button onclick="editTestimonial(${index})" class="bg-white/90 text-royal hover:bg-white px-2 py-1 rounded text-xs font-bold shadow">Edit</button>
-                                    <button onclick="deleteData('testimonial', ${parseInt(item.id, 10)})" class="bg-red-500 text-white hover:bg-red-600 px-2 py-1 rounded text-xs font-bold shadow">Hapus</button>
-                                </div>
-                                <div class="flex items-center gap-3 mb-3">
-                                    <div class="w-10 h-10 rounded-full bg-black/10 flex items-center justify-center font-bold text-sm">${escapeHtml(item.initials)}</div>
-                                    <div>
-                                        <div class="font-bold text-sm leading-tight">${escapeHtml(item.name)}</div>
-                                        <div class="text-xs opacity-80">${escapeHtml(item.role)}</div>
+                            <div class="rounded-xl p-6 relative ${styleClass} mt-4 flex flex-col justify-between gap-4">
+                                ${item.is_active == 1 ? '<span class="absolute -top-3 left-4 bg-green-500 text-white text-[10px] px-2.5 py-0.5 rounded-full font-bold shadow">Aktif</span>' : '<span class="absolute -top-3 left-4 bg-yellow-500 text-white text-[10px] px-2.5 py-0.5 rounded-full font-bold shadow">Menunggu Persetujuan</span>'}
+                                <div>
+                                    <div class="flex items-center gap-3 mb-3">
+                                        <div class="w-10 h-10 rounded-full bg-black/10 flex items-center justify-center font-bold text-sm shrink-0">${escapeHtml(item.initials)}</div>
+                                        <div class="min-w-0">
+                                            <div class="font-bold text-sm leading-tight truncate">${escapeHtml(item.name)}</div>
+                                            <div class="text-xs opacity-80 truncate">${escapeHtml(item.role)}</div>
+                                        </div>
                                     </div>
+                                    <p class="text-sm opacity-90 leading-relaxed line-clamp-3">${escapeHtml(item.message)}</p>
                                 </div>
-                                <p class="text-sm opacity-90 leading-relaxed truncate">${escapeHtml(item.message)}</p>
+                                <div class="flex items-center gap-2 pt-3 border-t border-black/10">
+                                    ${actionBtn}
+                                    <button onclick="editTestimonial(${index})" class="bg-white/95 text-royal hover:bg-white border border-gray-200/80 px-3 py-1.5 rounded-lg text-xs font-bold shadow-sm transition-colors">Edit</button>
+                                    <button onclick="deleteData('testimonial', ${itemId})" class="bg-red-500 hover:bg-red-600 text-white px-3 py-1.5 rounded-lg text-xs font-bold shadow-sm transition-colors">Hapus</button>
+                                </div>
                             </div>`;
                         });
                     }
@@ -1744,6 +1751,23 @@ requireAuth();
                 }
             });
         }
+
+        window.toggleTestimonialStatus = function(id, isActive) {
+            $.ajax({
+                url: 'api.php?action=toggle_testimonial_status',
+                type: 'POST',
+                contentType: 'application/json',
+                data: JSON.stringify({ id: id, is_active: isActive }),
+                success: function(res) {
+                    if(res.success) {
+                        showToast(res.message);
+                        loadTestimonials();
+                    } else {
+                        showToast(res.message || 'Gagal memperbarui status.', true);
+                    }
+                }
+            });
+        };
 
         window.editTestimonial = function(index) { openModal('testimonial', testimonialsData[index]); };
 

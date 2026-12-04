@@ -42,7 +42,7 @@ try {
                 echo json_encode(['success' => true, 'data' => $stmt->fetchAll()]);
                 break;
             case 'get_testimonials':
-                $stmt = $db->query("SELECT * FROM testimonials ORDER BY sort_order ASC");
+                $stmt = $db->query("SELECT * FROM testimonials ORDER BY is_active ASC, id DESC");
                 echo json_encode(['success' => true, 'data' => $stmt->fetchAll()]);
                 break;
             case 'get_gallery':
@@ -298,6 +298,17 @@ try {
                 $stmt = $db->prepare("DELETE FROM testimonials WHERE id=?");
                 $stmt->execute([$input['id']]);
                 echo json_encode(['success' => true, 'message' => 'Testimoni berhasil dihapus.']);
+                break;
+
+            case 'toggle_testimonial_status':
+                $id = (int)($input['id'] ?? 0);
+                $is_active = !empty($input['is_active']) ? 1 : 0;
+                $stmt = $db->prepare("UPDATE testimonials SET is_active=? WHERE id=?");
+                $stmt->execute([$is_active, $id]);
+                echo json_encode([
+                    'success' => true,
+                    'message' => $is_active ? 'Testimoni berhasil diposting ke website.' : 'Testimoni disembunyikan dari website.'
+                ]);
                 break;
 
             case 'save_gallery':
