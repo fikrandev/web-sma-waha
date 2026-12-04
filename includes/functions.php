@@ -57,10 +57,38 @@ function validate_image_upload($file, $allowIco = false, $maxBytes = 5242880) {
 
 function safe_unlink_relative($relativePath) {
     if (empty($relativePath)) return;
-    $base = realpath(BASE_PATH);
-    $full = realpath(BASE_PATH . DIRECTORY_SEPARATOR . ltrim(str_replace(['/', '\\'], DIRECTORY_SEPARATOR, $relativePath), DIRECTORY_SEPARATOR));
+    $base = realpath(defined('BASE_PATH') ? BASE_PATH : (__DIR__ . '/..'));
+    $full = realpath($base . DIRECTORY_SEPARATOR . ltrim(str_replace(['/', '\\'], DIRECTORY_SEPARATOR, $relativePath), DIRECTORY_SEPARATOR));
     if ($base && $full && strpos($full, $base . DIRECTORY_SEPARATOR) === 0 && is_file($full)) {
         @unlink($full);
+    }
+}
+
+if (!function_exists('getCsrfToken')) {
+    function getCsrfToken() {
+        if (function_exists('initSession')) {
+            initSession();
+        } elseif (session_status() === PHP_SESSION_NONE) {
+            session_start();
+        }
+        if (empty($_SESSION['csrf_token'])) {
+            $_SESSION['csrf_token'] = bin2hex(random_bytes(32));
+        }
+        return $_SESSION['csrf_token'];
+    }
+}
+
+if (!function_exists('verifyCsrfToken')) {
+    function verifyCsrfToken($token) {
+        if (function_exists('initSession')) {
+            initSession();
+        } elseif (session_status() === PHP_SESSION_NONE) {
+            session_start();
+        }
+        if (empty($_SESSION['csrf_token']) || empty($token) || !is_string($token)) {
+            return false;
+        }
+        return hash_equals($_SESSION['csrf_token'], $token);
     }
 }
 
