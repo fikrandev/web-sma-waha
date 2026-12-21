@@ -182,7 +182,53 @@
   });
 
   // ============================================
-  // Hero Carousel Slider (Auto-sliding 2s)
+  // Hero Full-Bleed Building Background Slideshow
+  // ============================================
+  const heroBgSlider = document.getElementById('hero-bg-slider');
+  if (heroBgSlider) {
+    const bgSlides = heroBgSlider.querySelectorAll('.hero-bg-slide');
+    const bgDots = document.querySelectorAll('.hero-bg-dot');
+    if (bgSlides.length > 1) {
+      let currentBg = 0;
+      let bgTimer = null;
+
+      function showBgSlide(idx) {
+        if (idx >= bgSlides.length) idx = 0;
+        if (idx < 0) idx = bgSlides.length - 1;
+        currentBg = idx;
+        bgSlides.forEach((s, i) => {
+          s.classList.toggle('opacity-100', i === currentBg);
+          s.classList.toggle('opacity-0', i !== currentBg);
+        });
+        bgDots.forEach((d, i) => {
+          if (i === currentBg) {
+            d.classList.add('w-6', 'bg-yellow-400');
+            d.classList.remove('w-2', 'bg-white/50');
+          } else {
+            d.classList.remove('w-6', 'bg-yellow-400');
+            d.classList.add('w-2', 'bg-white/50');
+          }
+        });
+      }
+
+      function startBgTimer() {
+        clearInterval(bgTimer);
+        bgTimer = setInterval(() => showBgSlide(currentBg + 1), 5000);
+      }
+
+      bgDots.forEach((dot, idx) => {
+        dot.addEventListener('click', () => {
+          showBgSlide(idx);
+          startBgTimer();
+        });
+      });
+
+      startBgTimer();
+    }
+  }
+
+  // ============================================
+  // Hero Carousel Slider (Legacy Auto-sliding 2s)
   // ============================================
   const carousel = document.getElementById('hero-carousel');
   let startSlideShow, stopSlideShow;
@@ -406,11 +452,23 @@
       const name = document.getElementById('name-testi-' + index)?.textContent || '';
       const role = document.getElementById('role-testi-' + index)?.textContent || '';
       const initials = document.getElementById('initials-testi-' + index)?.textContent || '';
+      const photo = document.getElementById('photo-testi-' + index)?.textContent?.trim() || '';
       
       document.getElementById('detail-testimoni-message').textContent = fullText;
       document.getElementById('detail-testimoni-name').textContent = name;
       document.getElementById('detail-testimoni-role').textContent = role;
-      document.getElementById('detail-testimoni-initials').textContent = initials;
+      const photoEl = document.getElementById('detail-testimoni-photo');
+      const initEl = document.getElementById('detail-testimoni-initials');
+      if (photo && photoEl) {
+        photoEl.src = photo;
+        photoEl.alt = name;
+        photoEl.classList.remove('hidden');
+        initEl.classList.add('hidden');
+      } else {
+        if (photoEl) photoEl.classList.add('hidden');
+        initEl.textContent = initials;
+        initEl.classList.remove('hidden');
+      }
       
       const modal = document.getElementById('modal-detail-testimoni');
       modal.classList.remove('hidden');
@@ -475,8 +533,30 @@
   }
 
   // ============================================
-  // Testimoni Form Submission
+  // Testimoni Form Submission + Photo Preview
   // ============================================
+  const pubPhotoInput = document.getElementById('publik-testi-photo');
+  const pubPhotoPreview = document.getElementById('publik-testi-photo-preview');
+  const pubPhotoPlaceholder = document.getElementById('publik-testi-photo-placeholder');
+  if (pubPhotoInput && pubPhotoPreview && pubPhotoPlaceholder) {
+    pubPhotoInput.addEventListener('change', function(e) {
+      const file = e.target.files[0];
+      if (file && file.type.startsWith('image/')) {
+        const reader = new FileReader();
+        reader.onload = function(ev) {
+          pubPhotoPreview.src = ev.target.result;
+          pubPhotoPreview.classList.remove('hidden');
+          pubPhotoPlaceholder.classList.add('hidden');
+        };
+        reader.readAsDataURL(file);
+      } else {
+        pubPhotoPreview.src = '';
+        pubPhotoPreview.classList.add('hidden');
+        pubPhotoPlaceholder.classList.remove('hidden');
+      }
+    });
+  }
+
   const formTestimoni = document.getElementById('form-testimoni-publik');
   if (formTestimoni) {
     formTestimoni.addEventListener('submit', function(e) {
@@ -502,6 +582,11 @@
           feedback.textContent = data.message;
           btn.innerHTML = 'Berhasil Dikirim! ✓';
           formTestimoni.reset();
+          if (pubPhotoPreview && pubPhotoPlaceholder) {
+            pubPhotoPreview.src = '';
+            pubPhotoPreview.classList.add('hidden');
+            pubPhotoPlaceholder.classList.remove('hidden');
+          }
           setTimeout(() => {
             document.getElementById('modal-tambah-testimoni').classList.add('hidden');
             btn.innerHTML = originalBtnHTML;

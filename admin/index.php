@@ -85,8 +85,8 @@ requireAuth();
                     Berita & Info
                 </a>
                 <a href="#banners" class="nav-btn text-white/70 hover:bg-white/5 hover:text-white group flex items-center px-3 py-2.5 text-sm font-medium rounded-lg transition-colors" data-target="banners">
-                    <svg class="mr-3 flex-shrink-0 h-5 w-5" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 5a1 1 0 011-1h14a1 1 0 011 1v2a1 1 0 01-1 1H5a1 1 0 01-1-1V5zm0 8a1 1 0 011-1h14a1 1 0 011 1v2a1 1 0 01-1 1H5a1 1 0 01-1-1v-2zm0 8a1 1 0 011-1h14a1 1 0 011 1v2a1 1 0 01-1 1H5a1 1 0 01-1-1v-2z" /></svg>
-                    Kelola Banner Slide
+                    <svg class="mr-3 flex-shrink-0 h-5 w-5" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 13a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+                    Foto Gedung / Hero
                 </a>
                 <a href="#socials" class="nav-btn text-white/70 hover:bg-white/5 hover:text-white group flex items-center px-3 py-2.5 text-sm font-medium rounded-lg transition-colors" data-target="socials">
                     <svg class="mr-3 flex-shrink-0 h-5 w-5" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13.828 10.172a4 4 0 00-5.656 0l-4 4a4 4 0 105.656 5.656l1.102-1.101m-.758-4.899a4 4 0 005.656 0l4-4a4 4 0 00-5.656-5.656l-1.1 1.1"/></svg>
@@ -96,6 +96,12 @@ requireAuth();
                     <svg class="mr-3 flex-shrink-0 h-5 w-5" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
                     Pesan Masuk
                 </a>
+                <div class="pt-3 mt-3 border-t border-white/10">
+                    <a href="#account" class="nav-btn text-white/70 hover:bg-white/5 hover:text-white group flex items-center px-3 py-2.5 text-sm font-medium rounded-lg transition-colors" data-target="account">
+                        <svg class="mr-3 flex-shrink-0 h-5 w-5" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 7a2 2 0 012 2m4 0a6 6 0 01-7.743 5.743L11 17H9v2H7v2H4a1 1 0 01-1-1v-2.586a1 1 0 01.293-.707l5.964-5.964A6 6 0 1121 9z"/></svg>
+                        Ganti Password
+                    </a>
+                </div>
             </nav>
         </div>
         <div class="flex-shrink-0 flex bg-black/20 p-4">
@@ -134,8 +140,8 @@ requireAuth();
 
         <main class="flex-1 relative z-0 overflow-y-auto focus:outline-none p-8" id="main-content">
             
-            <!-- Toast Notification -->
-            <div id="toast" class="fixed top-24 right-8 transform translate-x-12 opacity-0 transition-all duration-300 z-50 bg-green-50 text-green-800 border border-green-200 px-6 py-4 rounded-xl shadow-lg flex items-center gap-3">
+            <!-- Toast Notification (pointer-events-none when hidden so it NEVER blocks + Tambah buttons!) -->
+            <div id="toast" class="fixed top-24 right-8 transform translate-x-12 opacity-0 pointer-events-none transition-all duration-300 z-50 bg-green-50 text-green-800 border border-green-200 px-6 py-4 rounded-xl shadow-lg flex items-center gap-3">
                 <div class="bg-green-100 rounded-full p-1">
                     <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-green-600" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/></svg>
                 </div>
@@ -143,45 +149,121 @@ requireAuth();
             </div>
 
             <!-- View: Dashboard -->
-            <div id="view-dashboard" class="view-section">
-                <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
-                    <!-- Dashboard Cards loaded via JS -->
-                    <div class="bg-white rounded-2xl shadow-sm border border-gray-100 p-6 flex items-center gap-4">
-                        <div class="w-14 h-14 rounded-xl bg-blue-50 text-royal flex items-center justify-center">
-                            <svg class="h-7 w-7" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"/></svg>
-                        </div>
+            <div id="view-dashboard" class="view-section space-y-8">
+                <!-- Welcome Banner -->
+                <div class="relative overflow-hidden rounded-3xl bg-gradient-to-r from-[#0f2557] via-royal to-blue-600 text-white p-6 sm:p-8 shadow-xl shadow-royal/20">
+                    <div class="absolute -right-12 -top-12 w-56 h-56 rounded-full bg-yellow-400/15 blur-2xl pointer-events-none"></div>
+                    <div class="absolute right-20 -bottom-16 w-48 h-48 rounded-full bg-sky/20 blur-2xl pointer-events-none"></div>
+                    <div class="relative z-10 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
                         <div>
-                            <p class="text-sm text-gray-500 font-medium">Total Program</p>
-                            <p class="text-2xl font-bold font-heading text-gray-900" id="dash-prog">-</p>
+                            <span class="inline-flex items-center gap-2 bg-white/15 backdrop-blur-sm border border-white/20 text-yellow-300 text-xs font-bold px-3 py-1 rounded-full mb-3">
+                                <span class="w-2 h-2 rounded-full bg-green-400 animate-pulse"></span> Panel Manajemen Website
+                            </span>
+                            <h2 class="text-2xl sm:text-3xl font-extrabold font-heading">Halo, <span id="dash-admin-name"><?= sanitize($_SESSION['admin_name']) ?></span>!</h2>
+                            <p class="text-blue-100/90 text-sm mt-1.5 max-w-2xl">Kelola foto gedung hero, program unggulan, galeri, berita, testimoni, dan pengaturan website sekolah dalam satu tempat.</p>
                         </div>
-                    </div>
-                    <div class="bg-white rounded-2xl shadow-sm border border-gray-100 p-6 flex items-center gap-4">
-                        <div class="w-14 h-14 rounded-xl bg-yellow-50 text-amber-600 flex items-center justify-center">
-                            <svg class="h-7 w-7" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z"/></svg>
-                        </div>
-                        <div>
-                            <p class="text-sm text-gray-500 font-medium">Testimoni</p>
-                            <p class="text-2xl font-bold font-heading text-gray-900" id="dash-testi">-</p>
-                        </div>
-                    </div>
-                    <div class="bg-gradient-to-br from-royal to-sky rounded-2xl shadow-lg p-6 flex items-center gap-4 text-white">
-                        <div class="w-14 h-14 rounded-xl bg-white/20 flex items-center justify-center">
-                            <svg class="h-7 w-7 text-gold" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
-                        </div>
-                        <div>
-                            <p class="text-sm text-blue-100 font-medium">Pesan Belum Dibaca</p>
-                            <p class="text-2xl font-bold font-heading text-white" id="dash-msg">-</p>
+                        <div class="flex flex-wrap gap-2.5 shrink-0">
+                            <button type="button" onclick="goToAdminTab('banners')" class="bg-yellow-400 hover:bg-amber-400 text-royal font-bold text-xs sm:text-sm px-4 py-2.5 rounded-xl shadow-md transition-all">Foto Gedung Hero</button>
+                            <button type="button" onclick="goToAdminTab('news')" class="bg-white/15 hover:bg-white/25 border border-white/25 text-white font-semibold text-xs sm:text-sm px-4 py-2.5 rounded-xl transition-all">Kelola Berita</button>
+                            <button type="button" onclick="goToAdminTab('account')" class="bg-white/15 hover:bg-white/25 border border-white/25 text-white font-semibold text-xs sm:text-sm px-4 py-2.5 rounded-xl transition-all">Ganti Password</button>
                         </div>
                     </div>
                 </div>
-                
-                <div class="bg-white rounded-2xl shadow-sm border border-gray-100 overflow-hidden">
-                    <div class="p-8 text-center border-b border-gray-100 bg-gray-50/50">
-                        <div class="mx-auto w-20 h-20 bg-white shadow-sm border border-gray-100 rounded-2xl flex items-center justify-center mb-4">
-                            <svg class="w-10 h-10 text-royal" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
+
+                <!-- 6 Stat Cards -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+                    <button type="button" onclick="goToAdminTab('programs')" class="text-left bg-white hover:border-royal/40 rounded-2xl shadow-sm border border-gray-100 p-5 flex items-center gap-4 transition-all hover:shadow-md group">
+                        <div class="w-13 h-13 p-3.5 rounded-2xl bg-blue-50 text-royal group-hover:bg-royal group-hover:text-white transition-colors">
+                            <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"/></svg>
                         </div>
-                        <h3 class="text-xl font-bold font-heading text-gray-900">Halo, <?= sanitize($_SESSION['admin_name']) ?>!</h3>
-                        <p class="mt-2 text-sm text-gray-500 max-w-lg mx-auto">Gunakan menu di sebelah kiri untuk mengelola konten website secara dinamis. Perubahan akan langsung terlihat di landing page.</p>
+                        <div>
+                            <p class="text-xs text-gray-500 font-semibold uppercase tracking-wide">Program Unggulan</p>
+                            <p class="text-2xl font-extrabold font-heading text-gray-900 mt-0.5" id="dash-prog">-</p>
+                        </div>
+                    </button>
+
+                    <button type="button" onclick="goToAdminTab('testimonials')" class="text-left bg-white hover:border-amber-400/60 rounded-2xl shadow-sm border border-gray-100 p-5 flex items-center justify-between gap-4 transition-all hover:shadow-md group">
+                        <div class="flex items-center gap-4">
+                            <div class="p-3.5 rounded-2xl bg-amber-50 text-amber-600 group-hover:bg-amber-500 group-hover:text-white transition-colors">
+                                <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z"/></svg>
+                            </div>
+                            <div>
+                                <p class="text-xs text-gray-500 font-semibold uppercase tracking-wide">Testimoni</p>
+                                <p class="text-2xl font-extrabold font-heading text-gray-900 mt-0.5" id="dash-testi">-</p>
+                            </div>
+                        </div>
+                        <span id="dash-testi-pending-badge" class="hidden px-2.5 py-1 rounded-full bg-yellow-100 text-amber-800 text-xs font-bold">0 Pending</span>
+                    </button>
+
+                    <button type="button" onclick="goToAdminTab('news')" class="text-left bg-white hover:border-indigo-400/60 rounded-2xl shadow-sm border border-gray-100 p-5 flex items-center gap-4 transition-all hover:shadow-md group">
+                        <div class="p-3.5 rounded-2xl bg-indigo-50 text-indigo-600 group-hover:bg-indigo-600 group-hover:text-white transition-colors">
+                            <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 20H5a2 2 0 01-2-2V6a2 2 0 012-2h10a2 2 0 012 2v1m2 4a2 2 0 00-2-2m2 2a2 2 0 11-4 0 2 2 0 014 0z"/></svg>
+                        </div>
+                        <div>
+                            <p class="text-xs text-gray-500 font-semibold uppercase tracking-wide">Berita &amp; Info</p>
+                            <p class="text-2xl font-extrabold font-heading text-gray-900 mt-0.5" id="dash-news">-</p>
+                        </div>
+                    </button>
+
+                    <button type="button" onclick="goToAdminTab('gallery')" class="text-left bg-white hover:border-emerald-400/60 rounded-2xl shadow-sm border border-gray-100 p-5 flex items-center gap-4 transition-all hover:shadow-md group">
+                        <div class="p-3.5 rounded-2xl bg-emerald-50 text-emerald-600 group-hover:bg-emerald-600 group-hover:text-white transition-colors">
+                            <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
+                        </div>
+                        <div>
+                            <p class="text-xs text-gray-500 font-semibold uppercase tracking-wide">Album Galeri</p>
+                            <p class="text-2xl font-extrabold font-heading text-gray-900 mt-0.5" id="dash-gallery">-</p>
+                        </div>
+                    </button>
+
+                    <button type="button" onclick="goToAdminTab('banners')" class="text-left bg-white hover:border-purple-400/60 rounded-2xl shadow-sm border border-gray-100 p-5 flex items-center gap-4 transition-all hover:shadow-md group">
+                        <div class="p-3.5 rounded-2xl bg-purple-50 text-purple-600 group-hover:bg-purple-600 group-hover:text-white transition-colors">
+                            <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z"/></svg>
+                        </div>
+                        <div>
+                            <p class="text-xs text-gray-500 font-semibold uppercase tracking-wide">Foto Gedung Hero</p>
+                            <p class="text-2xl font-extrabold font-heading text-gray-900 mt-0.5" id="dash-banners">-</p>
+                        </div>
+                    </button>
+
+                    <button type="button" onclick="goToAdminTab('messages')" class="text-left bg-gradient-to-br from-royal to-sky rounded-2xl shadow-lg shadow-royal/20 p-5 flex items-center gap-4 text-white transition-all hover:shadow-xl">
+                        <div class="p-3.5 rounded-2xl bg-white/20 flex items-center justify-center">
+                            <svg class="h-6 w-6 text-gold" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+                        </div>
+                        <div>
+                            <p class="text-xs text-blue-100 font-semibold uppercase tracking-wide">Pesan Belum Dibaca</p>
+                            <p class="text-2xl font-extrabold font-heading text-white mt-0.5" id="dash-msg">-</p>
+                        </div>
+                    </button>
+                </div>
+
+                <!-- Two Column Activity Panels -->
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                    <!-- Testimoni Menunggu Persetujuan -->
+                    <div class="bg-white rounded-2xl shadow-sm border border-gray-100 overflow-hidden">
+                        <div class="px-6 py-4 border-b border-gray-100 bg-gray-50/50 flex items-center justify-between">
+                            <div>
+                                <h3 class="font-bold font-heading text-gray-900 text-base">Testimoni Menunggu Persetujuan</h3>
+                                <p class="text-xs text-gray-500">Klik Posting untuk langsung menayangkan di website.</p>
+                            </div>
+                            <button type="button" onclick="goToAdminTab('testimonials')" class="text-xs font-bold text-royal hover:underline">Lihat Semua</button>
+                        </div>
+                        <div id="dash-pending-testimonials" class="divide-y divide-gray-100 p-2">
+                            <p class="text-center text-sm text-gray-400 py-8">Memuat...</p>
+                        </div>
+                    </div>
+
+                    <!-- Pesan Masuk Terbaru -->
+                    <div class="bg-white rounded-2xl shadow-sm border border-gray-100 overflow-hidden">
+                        <div class="px-6 py-4 border-b border-gray-100 bg-gray-50/50 flex items-center justify-between">
+                            <div>
+                                <h3 class="font-bold font-heading text-gray-900 text-base">Pesan Masuk Terbaru</h3>
+                                <p class="text-xs text-gray-500">Kiriman terbaru dari formulir Hubungi Kami.</p>
+                            </div>
+                            <button type="button" onclick="goToAdminTab('messages')" class="text-xs font-bold text-royal hover:underline">Lihat Semua</button>
+                        </div>
+                        <div id="dash-recent-messages" class="divide-y divide-gray-100 p-2">
+                            <p class="text-center text-sm text-gray-400 py-8">Memuat...</p>
+                        </div>
                     </div>
                 </div>
             </div>
@@ -215,9 +297,10 @@ requireAuth();
                             <div><label class="block text-sm font-medium text-gray-700 mb-1">Nama Singkat (Navbar)</label><input type="text" name="school_short_name" class="w-full border border-gray-300 rounded-lg p-2.5 text-sm focus:ring-2 focus:ring-royal/20 focus:border-royal outline-none"></div>
                             <div class="md:col-span-2"><label class="block text-sm font-medium text-gray-700 mb-1">Tagline Beranda</label><textarea name="tagline" rows="2" class="w-full border border-gray-300 rounded-lg p-2.5 text-sm focus:ring-2 focus:ring-royal/20 focus:border-royal outline-none"></textarea></div>
                             <div class="md:col-span-2"><label class="block text-sm font-medium text-gray-700 mb-1">Banner Pengumuman (Atas Judul)</label><input type="text" name="hero_banner_text" class="w-full border border-gray-300 rounded-lg p-2.5 text-sm focus:ring-2 focus:ring-royal/20 focus:border-royal outline-none"></div>
-                            <div><label class="block text-sm font-medium text-gray-700 mb-1">Judul Ilustrasi Hero (Saat Tanpa Banner Foto)</label><input type="text" name="hero_illustration_title" placeholder="Raih Mimpimu" class="w-full border border-gray-300 rounded-lg p-2.5 text-sm focus:ring-2 focus:ring-royal/20 focus:border-royal outline-none"></div>
-                            <div><label class="block text-sm font-medium text-gray-700 mb-1">Subjudul Ilustrasi Hero</label><input type="text" name="hero_illustration_subtitle" placeholder="Bersama Kami" class="w-full border border-gray-300 rounded-lg p-2.5 text-sm focus:ring-2 focus:ring-royal/20 focus:border-royal outline-none"></div>
+                            <div><label class="block text-sm font-medium text-gray-700 mb-1">Teks Pembuka Hero (Di Atas Nama Sekolah)</label><input type="text" name="hero_welcome_prefix" placeholder="Selamat Datang di" class="w-full border border-gray-300 rounded-lg p-2.5 text-sm focus:ring-2 focus:ring-royal/20 focus:border-royal outline-none"></div>
                             <div><label class="block text-sm font-medium text-gray-700 mb-1">Teks Tombol Floating WhatsApp</label><input type="text" name="wa_button_text" placeholder="Hubungi Kami" class="w-full border border-gray-300 rounded-lg p-2.5 text-sm focus:ring-2 focus:ring-royal/20 focus:border-royal outline-none"></div>
+                            <div><label class="block text-sm font-medium text-gray-700 mb-1">Judul Ilustrasi Hero (Saat Tanpa Foto Gedung)</label><input type="text" name="hero_illustration_title" placeholder="Raih Mimpimu" class="w-full border border-gray-300 rounded-lg p-2.5 text-sm focus:ring-2 focus:ring-royal/20 focus:border-royal outline-none"></div>
+                            <div><label class="block text-sm font-medium text-gray-700 mb-1">Subjudul Ilustrasi Hero</label><input type="text" name="hero_illustration_subtitle" placeholder="Bersama Kami" class="w-full border border-gray-300 rounded-lg p-2.5 text-sm focus:ring-2 focus:ring-royal/20 focus:border-royal outline-none"></div>
                         </div>
                     </div>
 
@@ -255,6 +338,11 @@ requireAuth();
                         <div class="p-6 grid grid-cols-1 md:grid-cols-2 gap-6">
                             <div><label class="block text-sm font-medium text-gray-700 mb-1">Teks Badge Kecil</label><input type="text" name="cta_banner_text" class="w-full border border-gray-300 rounded-lg p-2.5 text-sm focus:ring-2 focus:ring-royal/20 focus:border-royal outline-none"></div>
                             <div><label class="block text-sm font-medium text-gray-700 mb-1">Teks Tombol Daftar</label><input type="text" name="cta_button_text" class="w-full border border-gray-300 rounded-lg p-2.5 text-sm focus:ring-2 focus:ring-royal/20 focus:border-royal outline-none"></div>
+                            <div class="md:col-span-2">
+                                <label class="block text-sm font-medium text-gray-700 mb-1">Link Tujuan Tombol "Daftar Sekarang" (Opsional)</label>
+                                <input type="url" name="cta_button_url" placeholder="https://ppdb.sekolahanda.sch.id (Kosongkan agar mengarah ke Formulir Pesan/Kontak)" class="w-full border border-gray-300 rounded-lg p-2.5 text-sm focus:ring-2 focus:ring-royal/20 focus:border-royal outline-none">
+                                <p class="text-xs text-gray-400 mt-1">* Jika diisi link pendaftaran, klik tombol "Daftar Sekarang" akan membuka link tersebut. Jika dikosongkan, otomatis menuju bagian Pesan / Kontak.</p>
+                            </div>
                             <div class="md:col-span-2"><label class="block text-sm font-medium text-gray-700 mb-1">Judul CTA (Gunakan &lt;span class="text-yellow-400"&gt; untuk teks kuning)</label><input type="text" name="cta_title" class="w-full border border-gray-300 rounded-lg p-2.5 text-sm font-mono text-xs focus:ring-2 focus:ring-royal/20 focus:border-royal outline-none"></div>
                             <div class="md:col-span-2"><label class="block text-sm font-medium text-gray-700 mb-1">Deskripsi Singkat</label><textarea name="cta_description" rows="2" class="w-full border border-gray-300 rounded-lg p-2.5 text-sm focus:ring-2 focus:ring-royal/20 focus:border-royal outline-none"></textarea></div>
                         </div>
@@ -496,12 +584,21 @@ requireAuth();
             <!-- View: News -->
             <div id="view-news" class="view-section hidden">
                 <div class="bg-white rounded-2xl shadow-sm border border-gray-100 overflow-hidden">
-                    <div class="px-6 py-5 border-b border-gray-100 bg-gray-50/50 flex justify-between items-center">
-                        <h3 class="text-lg font-bold font-heading text-gray-900">Daftar Berita & Info</h3>
-                        <button type="button" onclick="openNewsModal()" class="bg-royal text-white px-4 py-2 rounded-lg text-sm font-bold shadow-lg shadow-royal/30 hover:shadow-royal/50 transition-all flex items-center gap-2">
-                            <svg class="w-4 h-4 pointer-events-none" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/></svg>
-                            <span class="pointer-events-none">Tambah Berita</span>
-                        </button>
+                    <div class="px-6 py-5 border-b border-gray-100 bg-gray-50/50 flex flex-wrap justify-between items-center gap-3">
+                        <div>
+                            <h3 class="text-lg font-bold font-heading text-gray-900">Daftar Berita &amp; Info</h3>
+                            <p class="text-xs text-gray-500 mt-0.5">Kelola berita, lihat pratinjau halaman berita, dan atur galeri dokumentasi berita.</p>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <a href="../berita.php" target="_blank" rel="noopener noreferrer" class="bg-white border border-gray-200 text-royal hover:bg-blue-50 px-3.5 py-2 rounded-lg text-sm font-bold transition-all inline-flex items-center gap-1.5">
+                                <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/></svg>
+                                Halaman Berita
+                            </a>
+                            <button type="button" onclick="openNewsModal()" class="bg-royal text-white px-4 py-2 rounded-lg text-sm font-bold shadow-lg shadow-royal/30 hover:shadow-royal/50 transition-all flex items-center gap-2">
+                                <svg class="w-4 h-4 pointer-events-none" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/></svg>
+                                <span class="pointer-events-none">Tambah Berita</span>
+                            </button>
+                        </div>
                     </div>
                     <div class="overflow-x-auto">
                         <table class="min-w-full divide-y divide-gray-200">
@@ -514,39 +611,7 @@ requireAuth();
                                 </tr>
                             </thead>
                             <tbody id="news-list" class="bg-white divide-y divide-gray-200">
-                                <?php
-                                $db = getDB();
-                                $stmt = $db->query("SELECT * FROM news ORDER BY created_at DESC");
-                                $news_items = $stmt->fetchAll();
-                                if (empty($news_items)) {
-                                    echo '<tr><td colspan="4" class="px-6 py-4 text-center text-sm text-gray-500">Belum ada berita.</td></tr>';
-                                } else {
-                                    foreach ($news_items as $item) {
-                                        $thumb = $item['thumbnail'] ? '<img src="../' . htmlspecialchars($item['thumbnail']) . '" class="h-10 w-10 object-cover rounded mr-3">' : '<div class="h-10 w-10 bg-gray-100 rounded flex items-center justify-center mr-3 text-xs text-gray-400">No Img</div>';
-                                        echo '
-                                        <tr>
-                                            <td class="px-6 py-4 whitespace-nowrap">
-                                                <div class="flex items-center">
-                                                    ' . $thumb . '
-                                                    <div>
-                                                        <div class="text-sm font-medium text-gray-900">' . htmlspecialchars($item['title']) . '</div>
-                                                        <div class="text-xs text-gray-500">' . htmlspecialchars($item['created_at']) . '</div>
-                                                    </div>
-                                                </div>
-                                            </td>
-                                            <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">
-                                                <span class="px-2 py-1 bg-blue-50 text-blue-600 rounded text-xs font-bold">' . htmlspecialchars($item['category']) . '</span>
-                                            </td>
-                                            <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">👁️ ' . htmlspecialchars($item['views']) . ' views</td>
-                                            <td class="px-6 py-4 whitespace-nowrap text-right text-sm font-medium">
-                                                <button onclick="manageNewsPhotos(' . $item['id'] . ')" class="bg-blue-50 text-blue-600 hover:bg-blue-100 px-2.5 py-1 rounded font-bold mr-3 transition-colors">Kelola Foto</button>
-                                                <button onclick="editNews(' . $item['id'] . ')" class="text-royal hover:text-blue-900 mr-3">Edit</button>
-                                                <button onclick="deleteData(\'news\', ' . $item['id'] . ')" class="text-red-600 hover:text-red-900">Hapus</button>
-                                            </td>
-                                        </tr>';
-                                    }
-                                }
-                                ?>
+                                <tr><td colspan="4" class="px-6 py-6 text-center text-sm text-gray-400">Memuat berita...</td></tr>
                             </tbody>
                         </table>
                     </div>
@@ -556,18 +621,18 @@ requireAuth();
             <!-- View: Banners -->
             <div id="view-banners" class="view-section hidden">
                 <div class="bg-white rounded-2xl shadow-sm border border-gray-100 overflow-hidden">
-                    <div class="px-6 py-5 border-b border-gray-100 bg-gray-50/50 flex justify-between items-center">
+                    <div class="px-6 py-5 border-b border-gray-100 bg-gray-50/50 flex flex-wrap justify-between items-center gap-3">
                         <div>
-                            <h3 class="text-lg font-bold font-heading text-gray-900">Kelola Banner Slide Hero (Raih Mimpimu)</h3>
-                            <p class="text-xs text-gray-500 mt-1">Saran Ukuran: **Rasio Persegi (1:1)** / Rekomendasi **320x320 px** s.d. **500x500 px**, Maksimal file **500KB**. Kompresi otomatis aktif.</p>
+                            <h3 class="text-lg font-bold font-heading text-gray-900">Foto Gedung Sekolah / Banner Hero (Bagian Atas)</h3>
+                            <p class="text-xs text-gray-500 mt-1">Foto di sini tampil sebagai <strong>latar belakang gedung sekolah penuh</strong> di bagian atas halaman depan dengan efek gradasi biru di sisi kiri. Saran ukuran: <strong>Landscape 16:9 (misal 1600×900 px)</strong>. Jika diunggah lebih dari 1 foto, akan berganti otomatis.</p>
                         </div>
-                        <button type="button" onclick="openBannerModal()" class="bg-royal text-white px-4 py-2 rounded-lg text-sm font-bold shadow-lg shadow-royal/30 hover:shadow-royal/50 transition-all flex items-center gap-2">
+                        <button type="button" onclick="openBannerModal()" class="bg-royal text-white px-4 py-2 rounded-lg text-sm font-bold shadow-lg shadow-royal/30 hover:shadow-royal/50 transition-all flex items-center gap-2 shrink-0">
                             <svg class="w-4 h-4 pointer-events-none" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/></svg>
-                            <span class="pointer-events-none">Tambah Banner</span>
+                            <span class="pointer-events-none">Tambah Foto Gedung</span>
                         </button>
                     </div>
                     <div class="p-6">
-                        <div class="grid grid-cols-2 md:grid-cols-4 gap-6" id="banners-list-grid">
+                        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6" id="banners-list-grid">
                             <!-- Banners will be loaded here dynamically via JS -->
                         </div>
                     </div>
@@ -595,6 +660,46 @@ requireAuth();
                 </div>
             </div>
 
+            <!-- View: Account / Change Password -->
+            <div id="view-account" class="view-section hidden">
+                <div class="max-w-xl mx-auto bg-white rounded-2xl shadow-sm border border-gray-100 overflow-hidden">
+                    <div class="px-6 py-5 border-b border-gray-100 bg-gray-50/50">
+                        <h3 class="text-lg font-bold font-heading text-gray-900">Keamanan Akun &amp; Ganti Password Admin</h3>
+                        <p class="text-xs text-gray-500 mt-1">Ganti nama tampilan dan password login panel admin website Anda.</p>
+                    </div>
+                    <form id="form-change-password" class="p-6 space-y-5">
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-1">Username</label>
+                                <input type="text" id="account-username" readonly class="w-full bg-gray-100 border border-gray-200 rounded-lg p-2.5 text-sm text-gray-500 outline-none cursor-not-allowed">
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-1">Nama Tampilan Admin</label>
+                                <input type="text" name="name" id="account-name" required class="w-full border border-gray-300 rounded-lg p-2.5 text-sm focus:ring-2 focus:ring-royal/20 focus:border-royal outline-none">
+                            </div>
+                        </div>
+                        <hr class="border-gray-100">
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-1">Password Lama <span class="text-red-500">*</span></label>
+                            <input type="password" name="current_password" required placeholder="Masukkan password saat ini" class="w-full border border-gray-300 rounded-lg p-2.5 text-sm focus:ring-2 focus:ring-royal/20 focus:border-royal outline-none">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-1">Password Baru <span class="text-red-500">*</span></label>
+                            <input type="password" name="new_password" required minlength="6" placeholder="Minimal 6 karakter" class="w-full border border-gray-300 rounded-lg p-2.5 text-sm focus:ring-2 focus:ring-royal/20 focus:border-royal outline-none">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-1">Konfirmasi Password Baru <span class="text-red-500">*</span></label>
+                            <input type="password" name="confirm_password" required minlength="6" placeholder="Ketik ulang password baru" class="w-full border border-gray-300 rounded-lg p-2.5 text-sm focus:ring-2 focus:ring-royal/20 focus:border-royal outline-none">
+                        </div>
+                        <div class="pt-2 flex justify-end">
+                            <button type="submit" class="bg-royal hover:bg-blue-800 text-white px-6 py-2.5 rounded-lg text-sm font-bold shadow-lg shadow-royal/25 transition-all">
+                                Simpan Password Baru
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+
         </main>
     </div>
 
@@ -605,23 +710,23 @@ requireAuth();
     <div id="modal-banner" class="fixed inset-0 z-50 flex items-center justify-center hidden px-4 pointer-events-none">
         <div class="bg-white rounded-2xl shadow-2xl w-full max-w-lg pointer-events-auto transform scale-95 opacity-0 transition-all duration-200" id="modal-banner-content">
             <div class="px-6 py-4 border-b border-gray-100 flex justify-between items-center bg-gray-50/50 rounded-t-2xl">
-                <h3 class="font-bold font-heading text-gray-900">Form Banner Slide</h3>
+                <h3 class="font-bold font-heading text-gray-900">Form Foto Gedung / Banner Hero</h3>
                 <button onclick="closeModals()" class="text-gray-400 hover:text-red-500 transition-colors"><svg class="w-5 h-5" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M4.293 4.293a1 1 0 011.414 0L10 8.586l4.293-4.293a1 1 0 111.414 1.414L11.414 10l4.293 4.293a1 1 0 01-1.414 1.414L10 11.414l-4.293 4.293a1 1 0 01-1.414-1.414L8.586 10 4.293 5.707a1 1 0 010-1.414z" clip-rule="evenodd"/></svg></button>
             </div>
             <form id="form-banner" class="p-6 space-y-4">
                 <input type="hidden" name="id">
                 <div>
-                    <label class="block text-sm font-medium text-gray-700 mb-1">Judul / Keterangan Banner (Opsional)</label>
-                    <input type="text" name="title" placeholder="Contoh: Program Unggulan MIPA" class="w-full border border-gray-300 rounded-lg p-2.5 text-sm outline-none focus:border-royal">
+                    <label class="block text-sm font-medium text-gray-700 mb-1">Judul / Keterangan Foto (Opsional)</label>
+                    <input type="text" name="title" placeholder="Contoh: Gedung Utama SMA Wachid Hasyim 1" class="w-full border border-gray-300 rounded-lg p-2.5 text-sm outline-none focus:border-royal">
                 </div>
                 <div>
                     <label class="block text-sm font-medium text-gray-700 mb-1">Urutan Tampil (Sort Order)</label>
                     <input type="number" name="sort_order" value="0" class="w-full border border-gray-300 rounded-lg p-2.5 text-sm outline-none focus:border-royal">
                 </div>
                 <div>
-                    <label class="block text-sm font-medium text-gray-700 mb-1">Foto Banner (Saran Rasio 1:1, Maks 500KB)</label>
+                    <label class="block text-sm font-medium text-gray-700 mb-1">Foto Gedung / Hero (Disarankan Landscape 16:9)</label>
                     <input type="file" name="banner_photo" accept="image/*" class="w-full text-sm text-gray-500 file:mr-4 file:py-2 file:px-4 file:rounded-full file:border-0 file:text-sm file:font-semibold file:bg-royal/10 file:text-royal hover:file:bg-royal/20 transition-all cursor-pointer">
-                    <p class="text-[11px] text-gray-400 mt-1">* Sistem otomatis mengompres foto berukuran besar agar load website tetap super cepat!</p>
+                    <p class="text-[11px] text-gray-400 mt-1">* Kompresi otomatis aktif (maks 1600px) agar foto gedung tetap tajam dan ringan.</p>
                 </div>
                 <div class="pt-4 border-t border-gray-100 flex justify-end gap-3">
                     <button type="button" onclick="closeModals()" class="px-4 py-2 border border-gray-200 rounded-lg text-sm font-bold text-gray-700 hover:bg-gray-50 transition-all">Batal</button>
@@ -683,13 +788,14 @@ requireAuth();
 
     <!-- Modal Program -->
     <div id="modal-program" class="fixed inset-0 z-50 flex items-center justify-center hidden px-4 pointer-events-none">
-        <div class="bg-white rounded-2xl shadow-2xl w-full max-w-lg pointer-events-auto transform scale-95 opacity-0 transition-all duration-200" id="modal-program-content">
+        <div class="bg-white rounded-2xl shadow-2xl w-full max-w-lg pointer-events-auto transform scale-95 opacity-0 transition-all duration-200 overflow-y-auto max-h-[90vh]" id="modal-program-content">
             <div class="px-6 py-4 border-b border-gray-100 flex justify-between items-center bg-gray-50/50 rounded-t-2xl">
-                <h3 class="font-bold font-heading text-gray-900">Form Program</h3>
+                <h3 class="font-bold font-heading text-gray-900">Form Program Unggulan</h3>
                 <button onclick="closeModals()" class="text-gray-400 hover:text-red-500 transition-colors"><svg class="w-5 h-5" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M4.293 4.293a1 1 0 011.414 0L10 8.586l4.293-4.293a1 1 0 111.414 1.414L11.414 10l4.293 4.293a1 1 0 01-1.414 1.414L10 11.414l-4.293 4.293a1 1 0 01-1.414-1.414L8.586 10 4.293 5.707a1 1 0 010-1.414z" clip-rule="evenodd"/></svg></button>
             </div>
-            <form id="form-program" class="p-6 space-y-4">
+            <form id="form-program" class="p-6 space-y-4" enctype="multipart/form-data">
                 <input type="hidden" name="id">
+                <input type="hidden" name="existing_photo">
                 <div class="grid grid-cols-2 gap-4">
                     <div>
                         <label class="block text-sm font-medium text-gray-700 mb-1">Kategori</label>
@@ -708,6 +814,16 @@ requireAuth();
                     <label class="block text-sm font-medium text-gray-700 mb-1">Deskripsi</label>
                     <textarea name="description" rows="3" required class="w-full border border-gray-300 rounded-lg p-2.5 text-sm outline-none"></textarea>
                 </div>
+                <div class="bg-gray-50 border border-gray-200 rounded-xl p-3.5 space-y-2">
+                    <label class="block text-sm font-medium text-gray-700">Foto Kegiatan / Fasilitas (Opsional, 1 Foto)</label>
+                    <input type="file" name="photo" id="program-photo-input" accept="image/*" class="w-full text-xs text-gray-500 file:mr-3 file:py-1.5 file:px-3 file:rounded-full file:border-0 file:text-xs file:font-semibold file:bg-royal/10 file:text-royal hover:file:bg-royal/20 cursor-pointer">
+                    <div id="program-photo-preview-wrap" class="hidden pt-2 flex items-center gap-3">
+                        <img id="program-photo-preview" src="" class="h-16 w-24 object-cover rounded-lg border border-gray-200">
+                        <label class="inline-flex items-center gap-1.5 text-xs text-red-600 font-medium cursor-pointer">
+                            <input type="checkbox" name="remove_photo" value="1" id="program-remove-photo" class="rounded"> Hapus foto ini
+                        </label>
+                    </div>
+                </div>
                 <div class="grid grid-cols-2 gap-4">
                     <div>
                         <label class="block text-sm font-medium text-gray-700 mb-1">Pilih Icon SVG</label>
@@ -718,20 +834,30 @@ requireAuth();
                                 <option value="book-open">Buku Terbuka (Belajar)</option>
                                 <option value="languages">Bahasa (Languages)</option>
                                 <option value="code">Kode (Programming)</option>
+                                <option value="microscope">Mikroskop (Lab Biologi/IPA)</option>
+                                <option value="flask-conical">Tabung Reaksi (Lab Sains)</option>
+                                <option value="lightbulb">Lampu Ide (Kreatif/KIR)</option>
+                                <option value="cpu">Prosesor / Robotika (STEM)</option>
                             </optgroup>
                             <optgroup label="Fasilitas">
+                                <option value="building">Gedung Sekolah</option>
+                                <option value="landmark">Aula / Masjid / Gedung Utama</option>
                                 <option value="laptop">Laptop (Komputer)</option>
                                 <option value="monitor">Monitor (Lab Komputer)</option>
-                                <option value="flask-conical">Tabung Reaksi (Lab Sains)</option>
                                 <option value="wifi">WiFi (Internet)</option>
+                                <option value="trees">Taman / Green Campus</option>
+                                <option value="camera">Studio / Multimedia</option>
+                                <option value="video">Audio Visual / Ruang Film</option>
                             </optgroup>
                             <optgroup label="Prestasi & Ekstrakurikuler">
                                 <option value="trophy">Piala (Prestasi)</option>
                                 <option value="award">Medali (Penghargaan)</option>
                                 <option value="target">Target/Panah (Fokus/Olahraga)</option>
                                 <option value="music">Nada Musik (Seni/Ekskul)</option>
+                                <option value="palette">Palet Seni (Seni Rupa)</option>
                                 <option value="tent">Tenda (Pramuka/Outdoor)</option>
-                                <option value="trees">Pohon/Alam (Lingkungan)</option>
+                                <option value="compass">Kompas (Pecinta Alam)</option>
+                                <option value="activity">Kesehatan / PMR / Olahraga</option>
                                 <option value="rocket">Roket (Inovasi)</option>
                             </optgroup>
                             <optgroup label="Umum">
@@ -740,6 +866,8 @@ requireAuth();
                                 <option value="star">Bintang (Unggulan)</option>
                                 <option value="sparkles">Binar (Kreativitas)</option>
                                 <option value="heart">Hati (Peduli)</option>
+                                <option value="briefcase">Karier / Kewirausahaan</option>
+                                <option value="shield-check">Keamanan / Karakter</option>
                             </optgroup>
                         </select>
                     </div>
@@ -819,13 +947,27 @@ requireAuth();
 
     <!-- Modal Testimonial -->
     <div id="modal-testimonial" class="fixed inset-0 z-50 flex items-center justify-center hidden px-4 pointer-events-none">
-        <div class="bg-white rounded-2xl shadow-2xl w-full max-w-lg pointer-events-auto transform scale-95 opacity-0 transition-all duration-200" id="modal-testimonial-content">
+        <div class="bg-white rounded-2xl shadow-2xl w-full max-w-lg pointer-events-auto transform scale-95 opacity-0 transition-all duration-200 overflow-y-auto max-h-[90vh]" id="modal-testimonial-content">
             <div class="px-6 py-4 border-b border-gray-100 flex justify-between items-center bg-gray-50/50 rounded-t-2xl">
                 <h3 class="font-bold font-heading text-gray-900">Form Testimoni</h3>
                 <button onclick="closeModals()" class="text-gray-400 hover:text-red-500 transition-colors"><svg class="w-5 h-5" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M4.293 4.293a1 1 0 011.414 0L10 8.586l4.293-4.293a1 1 0 111.414 1.414L11.414 10l4.293 4.293a1 1 0 01-1.414 1.414L10 11.414l-4.293 4.293a1 1 0 01-1.414-1.414L8.586 10 4.293 5.707a1 1 0 010-1.414z" clip-rule="evenodd"/></svg></button>
             </div>
-            <form id="form-testimonial" class="p-6 space-y-4">
+            <form id="form-testimonial" class="p-6 space-y-4" enctype="multipart/form-data">
                 <input type="hidden" name="id">
+                <input type="hidden" name="existing_photo">
+                <div class="bg-gray-50 border border-gray-200 rounded-xl p-3.5 flex items-center gap-4">
+                    <div class="w-16 h-16 rounded-full bg-royal/10 text-royal flex items-center justify-center overflow-hidden shrink-0 border-2 border-royal/20">
+                        <img id="testi-photo-preview" src="" class="w-full h-full object-cover hidden">
+                        <span id="testi-photo-placeholder" class="text-xs font-bold">FOTO</span>
+                    </div>
+                    <div class="flex-1 min-w-0 space-y-1.5">
+                        <label class="block text-sm font-medium text-gray-700">Foto Profil Pemberi Testimoni (Opsional)</label>
+                        <input type="file" name="photo" id="testi-photo-input" accept="image/*" class="w-full text-xs text-gray-500 file:mr-3 file:py-1.5 file:px-3 file:rounded-full file:border-0 file:text-xs file:font-semibold file:bg-royal/10 file:text-royal hover:file:bg-royal/20 cursor-pointer">
+                        <label id="testi-remove-photo-wrap" class="hidden inline-flex items-center gap-1.5 text-xs text-red-600 font-medium cursor-pointer">
+                            <input type="checkbox" name="remove_photo" value="1" id="testi-remove-photo" class="rounded"> Hapus foto profil
+                        </label>
+                    </div>
+                </div>
                 <div class="grid grid-cols-2 gap-4">
                     <div><label class="block text-sm font-medium text-gray-700 mb-1">Nama</label><input type="text" name="name" required class="w-full border border-gray-300 rounded-lg p-2.5 text-sm outline-none"></div>
                     <div><label class="block text-sm font-medium text-gray-700 mb-1">Inisial (Maks 2)</label><input type="text" name="initials" required maxlength="2" class="w-full border border-gray-300 rounded-lg p-2.5 text-sm outline-none"></div>
@@ -869,23 +1011,55 @@ requireAuth();
 
     <!-- Modal Gallery -->
     <div id="modal-gallery" class="fixed inset-0 z-50 flex items-center justify-center hidden px-4 pointer-events-none">
-        <div class="bg-white rounded-2xl shadow-2xl w-full max-w-lg pointer-events-auto transform scale-95 opacity-0 transition-all duration-200" id="modal-gallery-content">
+        <div class="bg-white rounded-2xl shadow-2xl w-full max-w-lg pointer-events-auto transform scale-95 opacity-0 transition-all duration-200 overflow-y-auto max-h-[90vh]" id="modal-gallery-content">
             <div class="px-6 py-4 border-b border-gray-100 flex justify-between items-center bg-gray-50/50 rounded-t-2xl">
-                <h3 class="font-bold font-heading text-gray-900">Form Galeri</h3>
+                <h3 class="font-bold font-heading text-gray-900">Form Album Galeri</h3>
                 <button onclick="closeModals()" class="text-gray-400 hover:text-red-500 transition-colors"><svg class="w-5 h-5" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M4.293 4.293a1 1 0 011.414 0L10 8.586l4.293-4.293a1 1 0 111.414 1.414L11.414 10l4.293 4.293a1 1 0 01-1.414 1.414L10 11.414l-4.293 4.293a1 1 0 01-1.414-1.414L8.586 10 4.293 5.707a1 1 0 010-1.414z" clip-rule="evenodd"/></svg></button>
             </div>
-            <form id="form-gallery" class="p-6 space-y-4">
+            <form id="form-gallery" class="p-6 space-y-4" enctype="multipart/form-data">
                 <input type="hidden" name="id">
+                <input type="hidden" name="existing_cover">
+                <div class="bg-gray-50 border border-gray-200 rounded-xl p-3.5 space-y-2">
+                    <label class="block text-sm font-medium text-gray-700">Foto Cover Galeri (1 Gambar Utama)</label>
+                    <input type="file" name="cover_photo" id="gallery-cover-input" accept="image/*" class="w-full text-xs text-gray-500 file:mr-3 file:py-1.5 file:px-3 file:rounded-full file:border-0 file:text-xs file:font-semibold file:bg-royal/10 file:text-royal hover:file:bg-royal/20 cursor-pointer">
+                    <p class="text-[11px] text-gray-400">* Anda juga bisa memilih cover langsung dari foto yang sudah diunggah di menu <strong>Kelola Foto</strong>.</p>
+                    <div id="gallery-cover-preview-wrap" class="hidden pt-2 flex items-center gap-3">
+                        <img id="gallery-cover-preview" src="" class="h-16 w-16 object-cover rounded-lg border border-gray-200">
+                        <label class="inline-flex items-center gap-1.5 text-xs text-red-600 font-medium cursor-pointer">
+                            <input type="checkbox" name="remove_cover" value="1" id="gallery-remove-cover" class="rounded"> Hapus cover kustom
+                        </label>
+                    </div>
+                </div>
                 <div class="grid grid-cols-2 gap-4">
                     <div><label class="block text-sm font-medium text-gray-700 mb-1">Judul</label><input type="text" name="title" required class="w-full border border-gray-300 rounded-lg p-2.5 text-sm outline-none"></div>
                     <div><label class="block text-sm font-medium text-gray-700 mb-1">Sub Judul</label><input type="text" name="subtitle" class="w-full border border-gray-300 rounded-lg p-2.5 text-sm outline-none"></div>
-                    <div><label class="block text-sm font-medium text-gray-700 mb-1">Nama Icon (SVG)</label><input type="text" name="icon" required class="w-full border border-gray-300 rounded-lg p-2.5 text-sm outline-none"></div>
-                    <div><label class="block text-sm font-medium text-gray-700 mb-1">Icon Color Class</label><input type="text" name="icon_color" class="w-full border border-gray-300 rounded-lg p-2.5 text-sm outline-none"></div>
-                    <div><label class="block text-sm font-medium text-gray-700 mb-1">Gradient Dari</label><input type="text" name="gradient_from" class="w-full border border-gray-300 rounded-lg p-2.5 text-sm outline-none" placeholder="from-blue-500"></div>
-                    <div><label class="block text-sm font-medium text-gray-700 mb-1">Gradient Ke</label><input type="text" name="gradient_to" class="w-full border border-gray-300 rounded-lg p-2.5 text-sm outline-none" placeholder="to-sky"></div>
-                    <div><label class="block text-sm font-medium text-gray-700 mb-1">Teks Utama Color</label><input type="text" name="text_color" class="w-full border border-gray-300 rounded-lg p-2.5 text-sm outline-none" placeholder="text-white"></div>
-                    <div><label class="block text-sm font-medium text-gray-700 mb-1">Teks Sub Color</label><input type="text" name="subtitle_color" class="w-full border border-gray-300 rounded-lg p-2.5 text-sm outline-none" placeholder="text-white/70"></div>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-1">Icon Cadangan (Jika Tanpa Foto)</label>
+                        <select name="icon" class="w-full border border-gray-300 rounded-lg p-2.5 text-sm outline-none">
+                            <option value="camera">Kamera (camera)</option>
+                            <option value="image">Gambar (image)</option>
+                            <option value="graduation-cap">Wisuda (graduation-cap)</option>
+                            <option value="trophy">Prestasi / Piala (trophy)</option>
+                            <option value="music">Seni / Musik (music)</option>
+                            <option value="tent">Camping / Outbound (tent)</option>
+                            <option value="palette">Seni Rupa (palette)</option>
+                            <option value="building">Gedung (building)</option>
+                            <option value="users">Kegiatan Siswa (users)</option>
+                            <option value="star">Momen Spesial (star)</option>
+                        </select>
+                    </div>
+                    <div><label class="block text-sm font-medium text-gray-700 mb-1">Urutan Tampil</label><input type="number" name="sort_order" value="0" class="w-full border border-gray-300 rounded-lg p-2.5 text-sm outline-none"></div>
                 </div>
+                <details class="bg-gray-50 rounded-xl p-3 border border-gray-100">
+                    <summary class="text-xs font-semibold text-gray-600 cursor-pointer">Pengaturan Warna Cadangan (Opsional, bila tanpa cover foto)</summary>
+                    <div class="grid grid-cols-2 gap-3 mt-3">
+                        <div><label class="block text-xs font-medium text-gray-600 mb-1">Icon Color</label><input type="text" name="icon_color" value="text-yellow-400" class="w-full border border-gray-300 rounded-lg p-2 text-xs outline-none"></div>
+                        <div><label class="block text-xs font-medium text-gray-600 mb-1">Gradient Dari</label><input type="text" name="gradient_from" value="from-royal" class="w-full border border-gray-300 rounded-lg p-2 text-xs outline-none"></div>
+                        <div><label class="block text-xs font-medium text-gray-600 mb-1">Gradient Ke</label><input type="text" name="gradient_to" value="to-blue-600" class="w-full border border-gray-300 rounded-lg p-2 text-xs outline-none"></div>
+                        <div><label class="block text-xs font-medium text-gray-600 mb-1">Teks Utama</label><input type="text" name="text_color" value="text-white" class="w-full border border-gray-300 rounded-lg p-2 text-xs outline-none"></div>
+                        <div class="col-span-2"><label class="block text-xs font-medium text-gray-600 mb-1">Teks Sub</label><input type="text" name="subtitle_color" value="text-blue-200" class="w-full border border-gray-300 rounded-lg p-2 text-xs outline-none"></div>
+                    </div>
+                </details>
                 <div class="pt-4 text-right">
                     <button type="submit" class="bg-royal text-white px-6 py-2.5 rounded-lg text-sm font-bold shadow-lg shadow-royal/30 hover:shadow-royal/50 transition-all">Simpan</button>
                 </div>
@@ -1313,7 +1487,12 @@ requireAuth();
             if(target === 'news') loadNews();
             if(target === 'banners') loadBanners();
             if(target === 'socials') loadSocials();
+            if(target === 'account') loadAdminProfile();
         });
+
+        window.goToAdminTab = function(target) {
+            $('.nav-btn[data-target="' + target + '"]').trigger('click');
+        };
 
         $('#modal-overlay').on('click', function() { closeModals(); });
 
@@ -1321,6 +1500,7 @@ requireAuth();
         // ==========================================
         // Helper Functions
         // ==========================================
+        var toastTimer = null;
         window.showToast = function(msg, isError = false) {
             var t = $('#toast');
             $('#toast-message').text(msg);
@@ -1334,9 +1514,10 @@ requireAuth();
                 t.find('svg').removeClass('text-red-600').addClass('text-green-600');
             }
             
-            t.removeClass('opacity-0 translate-x-12').addClass('opacity-100 translate-x-0');
-            setTimeout(function() {
-                t.removeClass('opacity-100 translate-x-0').addClass('opacity-0 translate-x-12');
+            clearTimeout(toastTimer);
+            t.removeClass('opacity-0 translate-x-12 pointer-events-none').addClass('opacity-100 translate-x-0');
+            toastTimer = setTimeout(function() {
+                t.removeClass('opacity-100 translate-x-0').addClass('opacity-0 translate-x-12 pointer-events-none');
             }, 3000);
         };
 
@@ -1354,12 +1535,50 @@ requireAuth();
             if(form.length > 0) {
                 form[0].reset();
                 form.find('[name="id"]').val('');
+                form.find('input[type="hidden"]').not('[name="id"]').val('');
+            }
+
+            // Reset previews for photo-enabled modals
+            if(type === 'program') {
+                $('#program-photo-preview-wrap').addClass('hidden');
+                $('#program-photo-preview').attr('src', '');
+                $('#program-remove-photo').prop('checked', false);
+            }
+            if(type === 'testimonial') {
+                $('#testi-photo-preview').attr('src', '').addClass('hidden');
+                $('#testi-photo-placeholder').removeClass('hidden');
+                $('#testi-remove-photo-wrap').addClass('hidden');
+                $('#testi-remove-photo').prop('checked', false);
+            }
+            if(type === 'gallery') {
+                $('#gallery-cover-preview-wrap').addClass('hidden');
+                $('#gallery-cover-preview').attr('src', '');
+                $('#gallery-remove-cover').prop('checked', false);
             }
 
             // Fill data if edit
             if(data && form.length > 0) {
                 for(var key in data) {
-                    form.find('[name="'+key+'"]').val(data[key]);
+                    var el = form.find('[name="'+key+'"]');
+                    if(el.length && el.attr('type') !== 'file' && el.attr('type') !== 'checkbox') {
+                        el.val(data[key]);
+                    }
+                }
+                if(type === 'program' && data.photo_path) {
+                    form.find('[name="existing_photo"]').val(data.photo_path);
+                    $('#program-photo-preview').attr('src', '../' + data.photo_path);
+                    $('#program-photo-preview-wrap').removeClass('hidden');
+                }
+                if(type === 'testimonial' && data.photo_path) {
+                    form.find('[name="existing_photo"]').val(data.photo_path);
+                    $('#testi-photo-preview').attr('src', '../' + data.photo_path).removeClass('hidden');
+                    $('#testi-photo-placeholder').addClass('hidden');
+                    $('#testi-remove-photo-wrap').removeClass('hidden');
+                }
+                if(type === 'gallery' && data.cover_photo) {
+                    form.find('[name="existing_cover"]').val(data.cover_photo);
+                    $('#gallery-cover-preview').attr('src', '../' + data.cover_photo);
+                    $('#gallery-cover-preview-wrap').removeClass('hidden');
                 }
             }
             
@@ -1367,6 +1586,47 @@ requireAuth();
                 content.removeClass('scale-95 opacity-0').addClass('scale-100 opacity-100');
             }, 10);
         };
+
+        // Live file previews for Program, Testimoni, Gallery modals
+        $('#program-photo-input').on('change', function(e) {
+            var file = e.target.files[0];
+            if(file && file.type.startsWith('image/')) {
+                var r = new FileReader();
+                r.onload = function(ev) {
+                    $('#program-photo-preview').attr('src', ev.target.result);
+                    $('#program-photo-preview-wrap').removeClass('hidden');
+                    $('#program-remove-photo').prop('checked', false);
+                };
+                r.readAsDataURL(file);
+            }
+        });
+
+        $('#testi-photo-input').on('change', function(e) {
+            var file = e.target.files[0];
+            if(file && file.type.startsWith('image/')) {
+                var r = new FileReader();
+                r.onload = function(ev) {
+                    $('#testi-photo-preview').attr('src', ev.target.result).removeClass('hidden');
+                    $('#testi-photo-placeholder').addClass('hidden');
+                    $('#testi-remove-photo-wrap').removeClass('hidden');
+                    $('#testi-remove-photo').prop('checked', false);
+                };
+                r.readAsDataURL(file);
+            }
+        });
+
+        $('#gallery-cover-input').on('change', function(e) {
+            var file = e.target.files[0];
+            if(file && file.type.startsWith('image/')) {
+                var r = new FileReader();
+                r.onload = function(ev) {
+                    $('#gallery-cover-preview').attr('src', ev.target.result);
+                    $('#gallery-cover-preview-wrap').removeClass('hidden');
+                    $('#gallery-remove-cover').prop('checked', false);
+                };
+                r.readAsDataURL(file);
+            }
+        });
 
         window.closeModals = function() {
             $('#modal-overlay').removeClass('opacity-100').addClass('opacity-0');
@@ -1384,16 +1644,116 @@ requireAuth();
         // Data Loaders
         // ==========================================
         function loadDashboardStats() {
-            $.get('api.php?action=dashboard_stats', function(res) {
-                if(res.success) {
-                    $('#dash-prog').text(res.data.total_programs);
-                    $('#dash-testi').text(res.data.total_testimonials);
-                    $('#dash-msg').text(res.data.unread_messages);
+            $.get('api.php?action=dashboard_stats&t=' + Date.now(), function(res) {
+                if(res.success && res.data) {
+                    var d = res.data;
+                    $('#dash-prog').text(d.total_programs ?? 0);
+                    $('#dash-testi').text(d.total_testimonials ?? 0);
+                    $('#dash-news').text(d.total_news ?? 0);
+                    $('#dash-gallery').text(d.total_gallery ?? 0);
+                    $('#dash-banners').text(d.total_banners ?? 0);
+                    $('#dash-msg').text(d.unread_messages ?? 0);
+
+                    if ((d.pending_testimonials || 0) > 0) {
+                        $('#dash-testi-pending-badge').text(d.pending_testimonials + ' Pending').removeClass('hidden');
+                    } else {
+                        $('#dash-testi-pending-badge').addClass('hidden');
+                    }
+
+                    // Render Pending Testimonials
+                    var pList = d.pending_testimonials_list || [];
+                    if (pList.length === 0) {
+                        $('#dash-pending-testimonials').html('<p class="text-center text-sm text-gray-400 py-8">Semua testimoni sudah ditinjau.</p>');
+                    } else {
+                        var pHtml = '';
+                        pList.forEach(function(item) {
+                            var avatar = item.photo_path
+                                ? `<img src="../${escapeHtml(item.photo_path)}" class="w-10 h-10 rounded-full object-cover shrink-0 border border-gray-200">`
+                                : `<div class="w-10 h-10 rounded-full bg-royal/10 text-royal flex items-center justify-center font-bold text-xs shrink-0">${escapeHtml(item.initials)}</div>`;
+                            pHtml += `
+                            <div class="p-4 flex items-start gap-3 hover:bg-gray-50 rounded-xl transition-colors">
+                                ${avatar}
+                                <div class="flex-1 min-w-0">
+                                    <div class="flex items-center justify-between gap-2">
+                                        <p class="font-bold text-sm text-gray-900 truncate">${escapeHtml(item.name)}</p>
+                                        <button type="button" onclick="toggleTestimonialStatus(${parseInt(item.id, 10)}, 1, true)" class="bg-green-600 hover:bg-green-700 text-white text-xs font-bold px-3 py-1 rounded-lg shrink-0 transition-colors">Posting</button>
+                                    </div>
+                                    <p class="text-xs text-gray-400">${escapeHtml(item.role)}</p>
+                                    <p class="text-xs text-gray-600 mt-1 line-clamp-2">${escapeHtml(item.message)}</p>
+                                </div>
+                            </div>`;
+                        });
+                        $('#dash-pending-testimonials').html(pHtml);
+                    }
+
+                    // Render Recent Messages
+                    var mList = d.recent_messages || [];
+                    if (mList.length === 0) {
+                        $('#dash-recent-messages').html('<p class="text-center text-sm text-gray-400 py-8">Belum ada pesan masuk.</p>');
+                    } else {
+                        var mHtml = '';
+                        mList.forEach(function(item) {
+                            var unreadDot = item.is_read == 0 ? '<span class="w-2 h-2 rounded-full bg-blue-500 inline-block mr-1.5"></span>' : '';
+                            mHtml += `
+                            <div class="p-4 hover:bg-gray-50 rounded-xl transition-colors cursor-pointer" onclick="goToAdminTab('messages')">
+                                <div class="flex items-center justify-between gap-2">
+                                    <p class="font-bold text-sm text-gray-900 truncate">${unreadDot}${escapeHtml(item.name)}</p>
+                                    <span class="text-[11px] text-gray-400 whitespace-nowrap">${escapeHtml(item.created_at)}</span>
+                                </div>
+                                <p class="text-xs text-gray-400 truncate">${escapeHtml(item.email)}${item.wa ? ' • ' + escapeHtml(item.wa) : ''}</p>
+                                <p class="text-xs text-gray-600 mt-1 line-clamp-2">${escapeHtml(item.message)}</p>
+                            </div>`;
+                        });
+                        $('#dash-recent-messages').html(mHtml);
+                    }
                 }
             });
         }
 
+        function loadAdminProfile() {
+            $.get('api.php?action=get_admin_profile&t=' + Date.now(), function(res) {
+                if (res.success && res.data) {
+                    $('#account-username').val(res.data.username || '');
+                    $('#account-name').val(res.data.name || '');
+                }
+            });
+        }
+
+        $('#form-change-password').on('submit', function(e) {
+            e.preventDefault();
+            var form = this;
+            var btn = $(this).find('button[type="submit"]');
+            var origText = btn.text();
+            var data = {};
+            $(this).serializeArray().forEach(function(item) { data[item.name] = item.value; });
+
+            if (data.new_password !== data.confirm_password) {
+                showToast('Konfirmasi password baru tidak cocok.', true);
+                return;
+            }
+
+            btn.text('Menyimpan...').prop('disabled', true);
+            $.ajax({
+                url: 'api.php?action=change_password',
+                type: 'POST',
+                contentType: 'application/json',
+                data: JSON.stringify(data),
+                success: function(res) {
+                    if (res.success) {
+                        showToast(res.message);
+                        $('#dash-admin-name').text(data.name || $('#dash-admin-name').text());
+                        form.reset();
+                        loadAdminProfile();
+                    } else {
+                        showToast(res.message || 'Gagal mengganti password.', true);
+                    }
+                },
+                complete: function() { btn.text(origText).prop('disabled', false); }
+            });
+        });
+
         const DEFAULT_SETTINGS = {
+            hero_welcome_prefix: 'Selamat Datang di',
             hero_illustration_title: 'Raih Mimpimu',
             hero_illustration_subtitle: 'Bersama Kami',
             wa_button_text: 'Hubungi Kami',
@@ -1634,14 +1994,14 @@ requireAuth();
                         html = '<tr><td colspan="3" class="text-center py-4 text-gray-500 text-sm">Belum ada program.</td></tr>';
                     } else {
                         res.data.forEach(function(item, index) {
-                            var iconHtml = item.emoji ? `<span class="text-xl">${escapeHtml(item.emoji)}</span>` : `<div class="w-8 h-8 rounded bg-gray-100 flex items-center justify-center text-xs text-gray-400">SVG</div>`;
+                            var iconHtml = item.photo_path
+                                ? `<img src="../${escapeHtml(item.photo_path)}" class="h-12 w-16 object-cover rounded-lg border border-gray-200">`
+                                : `<div class="flex-shrink-0 h-10 w-10 flex items-center justify-center rounded-lg ${escapeHtml(item.icon_bg || 'bg-gray-100')}">${item.emoji ? `<span class="text-xl">${escapeHtml(item.emoji)}</span>` : `<span class="text-xs text-gray-400">SVG</span>`}</div>`;
                             html += `
                             <tr class="hover:bg-gray-50 transition-colors">
                                 <td class="px-6 py-4">
                                     <div class="flex items-center">
-                                        <div class="flex-shrink-0 h-10 w-10 flex items-center justify-center rounded-lg ${escapeHtml(item.icon_bg)}">
-                                            ${iconHtml}
-                                        </div>
+                                        <div class="flex-shrink-0">${iconHtml}</div>
                                         <div class="ml-4">
                                             <div class="text-sm font-bold text-gray-900">${escapeHtml(item.title)}</div>
                                             <div class="text-xs text-gray-500 truncate w-48 lg:w-64" title="${escapeHtml(item.description)}">${escapeHtml(item.description)}</div>
@@ -1726,18 +2086,19 @@ requireAuth();
                             var actionBtn = item.is_active == 1
                                 ? `<button onclick="toggleTestimonialStatus(${itemId}, 0)" class="flex-1 bg-amber-500 hover:bg-amber-600 text-white px-3 py-1.5 rounded-lg text-xs font-bold shadow-sm transition-colors">Sembunyikan</button>`
                                 : `<button onclick="toggleTestimonialStatus(${itemId}, 1)" class="flex-1 bg-green-600 hover:bg-green-700 text-white px-3 py-1.5 rounded-lg text-xs font-bold shadow-sm transition-colors">Posting</button>`;
+                            var avatarHtml = item.photo_path
+                                ? `<img src="../${escapeHtml(item.photo_path)}" class="w-12 h-12 rounded-full object-cover border-2 border-white/50 shadow shrink-0">`
+                                : `<div class="w-12 h-12 rounded-full bg-black/10 flex items-center justify-center font-bold text-sm shrink-0">${escapeHtml(item.initials)}</div>`;
                             html += `
                             <div class="rounded-xl p-6 relative ${styleClass} mt-4 flex flex-col justify-between gap-4">
                                 ${item.is_active == 1 ? '<span class="absolute -top-3 left-4 bg-green-500 text-white text-[10px] px-2.5 py-0.5 rounded-full font-bold shadow">Aktif</span>' : '<span class="absolute -top-3 left-4 bg-yellow-500 text-white text-[10px] px-2.5 py-0.5 rounded-full font-bold shadow">Menunggu Persetujuan</span>'}
-                                <div>
-                                    <div class="flex items-center gap-3 mb-3">
-                                        <div class="w-10 h-10 rounded-full bg-black/10 flex items-center justify-center font-bold text-sm shrink-0">${escapeHtml(item.initials)}</div>
-                                        <div class="min-w-0">
-                                            <div class="font-bold text-sm leading-tight truncate">${escapeHtml(item.name)}</div>
-                                            <div class="text-xs opacity-80 truncate">${escapeHtml(item.role)}</div>
-                                        </div>
+                                <div class="flex items-start gap-3.5">
+                                    ${avatarHtml}
+                                    <div class="min-w-0 flex-1">
+                                        <div class="font-bold text-sm leading-tight truncate">${escapeHtml(item.name)}</div>
+                                        <div class="text-xs opacity-80 truncate mb-2">${escapeHtml(item.role)}</div>
+                                        <p class="text-sm opacity-90 leading-relaxed line-clamp-3">${escapeHtml(item.message)}</p>
                                     </div>
-                                    <p class="text-sm opacity-90 leading-relaxed line-clamp-3">${escapeHtml(item.message)}</p>
                                 </div>
                                 <div class="flex items-center gap-2 pt-3 border-t border-black/10">
                                     ${actionBtn}
@@ -1752,7 +2113,7 @@ requireAuth();
             });
         }
 
-        window.toggleTestimonialStatus = function(id, isActive) {
+        window.toggleTestimonialStatus = function(id, isActive, fromDashboard = false) {
             $.ajax({
                 url: 'api.php?action=toggle_testimonial_status',
                 type: 'POST',
@@ -1761,7 +2122,8 @@ requireAuth();
                 success: function(res) {
                     if(res.success) {
                         showToast(res.message);
-                        loadTestimonials();
+                        if (fromDashboard) loadDashboardStats();
+                        else loadTestimonials();
                     } else {
                         showToast(res.message || 'Gagal memperbarui status.', true);
                     }
@@ -1775,7 +2137,7 @@ requireAuth();
         window.galleryData = [];
         function loadGallery() {
             $('#gallery-list').html('<div class="col-span-4 text-center py-4 text-gray-500">Loading...</div>');
-            $.get('api.php?action=get_gallery', function(res) {
+            $.get('api.php?action=get_gallery&t=' + Date.now(), function(res) {
                 if(res.success) {
                     galleryData = res.data;
                     var html = '';
@@ -1783,17 +2145,28 @@ requireAuth();
                         html = '<div class="col-span-4 text-center py-4 text-gray-500 text-sm">Belum ada galeri.</div>';
                     } else {
                         res.data.forEach(function(item, index) {
+                            var cover = item.resolved_cover || item.cover_photo || '';
+                            var photoCount = parseInt(item.photo_count, 10) || 0;
+                            var coverHtml = cover
+                                ? `<img src="../${escapeHtml(cover)}" class="absolute inset-0 w-full h-full object-cover">
+                                   <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/25 to-transparent"></div>
+                                   <span class="absolute top-2.5 right-2.5 bg-black/55 text-white text-[10px] font-bold px-2 py-0.5 rounded-full z-0">${photoCount} Foto</span>
+                                   <div class="absolute bottom-3 left-3 right-3 text-white text-left z-0 pointer-events-none">
+                                     <p class="text-sm font-bold line-clamp-1">${escapeHtml(item.title)}</p>
+                                     <p class="text-xs text-white/80 line-clamp-1">${escapeHtml(item.subtitle)}</p>
+                                   </div>`
+                                : `<div class="${escapeHtml(item.text_color || 'text-white')} font-bold text-center z-0 pointer-events-none">
+                                     <div class="mb-2 text-xs uppercase tracking-wider opacity-75">Tanpa Cover (${photoCount} Foto)</div>
+                                     <p class="text-sm">${escapeHtml(item.title)}</p>
+                                     <p class="text-xs ${escapeHtml(item.subtitle_color || 'text-blue-200')}">${escapeHtml(item.subtitle)}</p>
+                                   </div>`;
                             html += `
-                            <div class="aspect-square rounded-xl bg-gradient-to-br ${escapeHtml(item.gradient_from)} ${escapeHtml(item.gradient_to)} p-4 flex flex-col items-center justify-center relative group overflow-hidden">
-                                <div class="absolute inset-0 bg-black/50 opacity-0 group-hover:opacity-100 transition-opacity flex flex-wrap items-center justify-center gap-2 z-10 backdrop-blur-sm p-2">
-                                    <button onclick="manageGalleryPhotos(${parseInt(item.id, 10)})" class="bg-white/90 text-royal hover:bg-white px-3 py-1.5 rounded-lg text-xs font-bold shadow w-full text-center">Kelola Foto</button>
-                                    <button onclick="editGallery(${index})" class="bg-white text-royal px-3 py-1.5 rounded-lg text-xs font-bold shadow">Edit</button>
-                                    <button onclick="deleteData('gallery', ${parseInt(item.id, 10)})" class="bg-red-500 text-white px-3 py-1.5 rounded-lg text-xs font-bold shadow">Hapus</button>
-                                </div>
-                                <div class="${escapeHtml(item.text_color)} font-bold text-center z-0 pointer-events-none">
-                                    <div class="mb-2 text-2xl text-center flex justify-center w-full ${escapeHtml(item.icon_color)}">SVG</div>
-                                    <p class="text-sm">${escapeHtml(item.title)}</p>
-                                    <p class="text-xs ${escapeHtml(item.subtitle_color)}">${escapeHtml(item.subtitle)}</p>
+                            <div class="aspect-square rounded-xl bg-gradient-to-br ${escapeHtml(item.gradient_from || 'from-royal')} ${escapeHtml(item.gradient_to || 'to-blue-600')} p-4 flex flex-col items-center justify-center relative group overflow-hidden shadow-sm">
+                                ${coverHtml}
+                                <div class="absolute inset-0 bg-black/60 opacity-0 group-hover:opacity-100 transition-opacity flex flex-wrap items-center justify-center gap-2 z-10 backdrop-blur-sm p-3">
+                                    <button onclick="manageGalleryPhotos(${parseInt(item.id, 10)})" class="bg-white text-royal hover:bg-blue-50 px-3 py-1.5 rounded-lg text-xs font-bold shadow w-full text-center">Kelola Foto</button>
+                                    <button onclick="editGallery(${index})" class="bg-yellow-400 text-royal hover:bg-amber-400 px-3 py-1.5 rounded-lg text-xs font-bold shadow">Edit &amp; Cover</button>
+                                    <button onclick="deleteData('gallery', ${parseInt(item.id, 10)})" class="bg-red-500 text-white hover:bg-red-600 px-3 py-1.5 rounded-lg text-xs font-bold shadow">Hapus</button>
                                 </div>
                             </div>`;
                         });
@@ -1808,7 +2181,7 @@ requireAuth();
         // Manage Gallery Photos JS
         var activeGalleryIdForPhotos = null;
         var activeGalleryItemForPhotos = null;
-        var manageGalleryFiles = []; // Array of { file, src, caption, id }
+        var manageGalleryFiles = []; // Array of { file, src, photo_path, caption, id }
 
         window.manageGalleryPhotos = function(galleryId) {
             activeGalleryIdForPhotos = galleryId;
@@ -1823,6 +2196,7 @@ requireAuth();
                         res.data.photos.forEach(function(p) {
                             manageGalleryFiles.push({
                                 id: p.id,
+                                photo_path: p.photo_path,
                                 src: '../' + p.photo_path,
                                 caption: p.caption || ''
                             });
@@ -1838,17 +2212,44 @@ requireAuth();
             });
         };
 
+        window.setGalleryCover = function(photoId) {
+            $.ajax({
+                url: 'api.php?action=set_gallery_cover',
+                type: 'POST',
+                contentType: 'application/json',
+                data: JSON.stringify({ gallery_id: activeGalleryIdForPhotos, photo_id: photoId }),
+                success: function(res) {
+                    if (res.success) {
+                        if (activeGalleryItemForPhotos) activeGalleryItemForPhotos.cover_photo = res.cover_photo;
+                        showToast(res.message);
+                        renderManageGalleryPhotosGrid();
+                        loadGallery();
+                    } else {
+                        showToast(res.message || 'Gagal mengatur cover.', true);
+                    }
+                }
+            });
+        };
+
         function renderManageGalleryPhotosGrid() {
             var html = '';
             $('#gallery-manage-count-badge').text(manageGalleryFiles.length + " / 10");
+            var currentCover = activeGalleryItemForPhotos ? (activeGalleryItemForPhotos.cover_photo || '') : '';
             
             manageGalleryFiles.forEach(function(item, idx) {
                 var imgSrc = escapeHtml(item.src || '');
                 var captionPlaceholder = escapeHtml(activeGalleryItemForPhotos ? activeGalleryItemForPhotos.title : 'Keterangan Foto');
+                var isCover = item.photo_path && currentCover && item.photo_path === currentCover;
+                var coverBtn = item.id
+                    ? (isCover
+                        ? `<span class="absolute top-1.5 left-1.5 bg-yellow-400 text-royal text-[10px] font-extrabold px-2 py-0.5 rounded-full shadow">★ Cover</span>`
+                        : `<button type="button" onclick="setGalleryCover(${parseInt(item.id, 10)})" class="absolute top-1.5 left-1.5 bg-black/65 hover:bg-yellow-400 hover:text-royal text-white text-[10px] font-bold px-2 py-0.5 rounded-full shadow transition-colors">Jadikan Cover</button>`)
+                    : `<span class="absolute top-1.5 left-1.5 bg-blue-600/80 text-white text-[10px] font-bold px-2 py-0.5 rounded-full shadow">Baru</span>`;
                 html += `
-                <div class="relative bg-gray-50 border border-gray-100 rounded-xl p-3 flex flex-col gap-2 group">
+                <div class="relative bg-gray-50 border ${isCover ? 'border-yellow-400 ring-2 ring-yellow-300/50' : 'border-gray-100'} rounded-xl p-3 flex flex-col gap-2 group">
                     <div class="aspect-square rounded-lg overflow-hidden relative border border-gray-100">
                         <img src="${imgSrc}" class="w-full h-full object-cover">
+                        ${coverBtn}
                         <button type="button" onclick="removeManageGalleryPhoto(${idx})" class="absolute top-1.5 right-1.5 w-6 h-6 rounded-full bg-red-500 text-white flex items-center justify-center font-bold text-xs shadow-md hover:bg-red-600 transition-colors pointer-events-auto">✕</button>
                     </div>
                     <input type="text" placeholder="${captionPlaceholder}" value="${escapeHtml(item.caption || '')}" onchange="updateManageGalleryCaption(${idx}, this.value)" class="w-full border border-gray-200 rounded p-1.5 text-xs outline-none focus:border-royal bg-white text-gray-700">
@@ -1951,6 +2352,7 @@ requireAuth();
                     if(res.success) {
                         showToast(res.message);
                         closeModals();
+                        loadGallery();
                     } else { showToast(res.message, true); }
                 },
                 complete: function() { btn.text('Simpan Galeri Foto').prop('disabled', false); }
@@ -1990,9 +2392,7 @@ requireAuth();
                             if(type === 'message') loadMessages();
                             if(type === 'banners') loadBanners();
                             if(type === 'socials') loadSocials();
-                            if(type === 'news') {
-                                setTimeout(() => { window.location.reload(); }, 500);
-                            }
+                            if(type === 'news') loadNews();
                         } else {
                             showToast(res.message, true);
                         }
@@ -2136,63 +2536,153 @@ requireAuth();
 
         $('#form-program').on('submit', function(e) {
             e.preventDefault();
-            var data = {};
-            $(this).serializeArray().forEach(function(item) { data[item.name] = item.value; });
-            
-            $.ajax({
-                url: 'api.php?action=save_program', type: 'POST', contentType: 'application/json',
-                data: JSON.stringify(data),
-                success: function(res) { 
-                    if(res.success) {
-                        showToast(res.message);
-                        closeModals();
-                        loadPrograms();
-                    } else { showToast(res.message, true); }
+            var form = this;
+            var btn = $(this).find('button[type="submit"]');
+            var origText = btn.text();
+            btn.text('Menyimpan...').prop('disabled', true);
+            var file = form.querySelector('[name="photo"]')?.files?.[0];
+
+            function sendProgram(compressedFile = null) {
+                var formData = new FormData(form);
+                if (compressedFile) {
+                    formData.delete('photo');
+                    formData.append('photo', compressedFile, 'prog_' + Date.now() + '.jpg');
                 }
-            });
+                $.ajax({
+                    url: 'api.php?action=save_program', type: 'POST', data: formData,
+                    contentType: false, processData: false,
+                    success: function(res) { 
+                        if(res.success) {
+                            showToast(res.message);
+                            closeModals();
+                            loadPrograms();
+                        } else { showToast(res.message, true); }
+                    },
+                    complete: function() { btn.text(origText).prop('disabled', false); }
+                });
+            }
+
+            if (file && file.type.startsWith('image/')) {
+                compressImage(file, 500, function(blob) { sendProgram(blob); });
+            } else {
+                sendProgram();
+            }
         });
 
         $('#form-testimonial').on('submit', function(e) {
             e.preventDefault();
-            var data = {};
-            $(this).serializeArray().forEach(function(item) { data[item.name] = item.value; });
-            
-            $.ajax({
-                url: 'api.php?action=save_testimonial', type: 'POST', contentType: 'application/json',
-                data: JSON.stringify(data),
-                success: function(res) { 
-                    if(res.success) {
-                        showToast(res.message);
-                        closeModals();
-                        loadTestimonials();
-                    } else { showToast(res.message, true); }
+            var form = this;
+            var btn = $(this).find('button[type="submit"]');
+            var origText = btn.text();
+            btn.text('Menyimpan...').prop('disabled', true);
+            var file = form.querySelector('[name="photo"]')?.files?.[0];
+
+            function sendTesti(compressedFile = null) {
+                var formData = new FormData(form);
+                if (compressedFile) {
+                    formData.delete('photo');
+                    formData.append('photo', compressedFile, 'testi_' + Date.now() + '.jpg');
                 }
-            });
+                $.ajax({
+                    url: 'api.php?action=save_testimonial', type: 'POST', data: formData,
+                    contentType: false, processData: false,
+                    success: function(res) { 
+                        if(res.success) {
+                            showToast(res.message);
+                            closeModals();
+                            loadTestimonials();
+                        } else { showToast(res.message, true); }
+                    },
+                    complete: function() { btn.text(origText).prop('disabled', false); }
+                });
+            }
+
+            if (file && file.type.startsWith('image/')) {
+                compressImage(file, 350, function(blob) { sendTesti(blob); }, 600);
+            } else {
+                sendTesti();
+            }
         });
 
         $('#form-gallery').on('submit', function(e) {
             e.preventDefault();
-            var data = {};
-            $(this).serializeArray().forEach(function(item) { data[item.name] = item.value; });
-            
-            $.ajax({
-                url: 'api.php?action=save_gallery', type: 'POST', contentType: 'application/json',
-                data: JSON.stringify(data),
-                success: function(res) { 
-                    if(res.success) {
-                        showToast(res.message);
-                        closeModals();
-                        loadGallery();
-                    } else { showToast(res.message, true); }
+            var form = this;
+            var btn = $(this).find('button[type="submit"]');
+            var origText = btn.text();
+            btn.text('Menyimpan...').prop('disabled', true);
+            var file = form.querySelector('[name="cover_photo"]')?.files?.[0];
+
+            function sendGallery(compressedFile = null) {
+                var formData = new FormData(form);
+                if (compressedFile) {
+                    formData.delete('cover_photo');
+                    formData.append('cover_photo', compressedFile, 'cover_' + Date.now() + '.jpg');
                 }
-            });
+                $.ajax({
+                    url: 'api.php?action=save_gallery', type: 'POST', data: formData,
+                    contentType: false, processData: false,
+                    success: function(res) { 
+                        if(res.success) {
+                            showToast(res.message);
+                            closeModals();
+                            loadGallery();
+                        } else { showToast(res.message, true); }
+                    },
+                    complete: function() { btn.text(origText).prop('disabled', false); }
+                });
+            }
+
+            if (file && file.type.startsWith('image/')) {
+                compressImage(file, 500, function(blob) { sendGallery(blob); });
+            } else {
+                sendGallery();
+            }
         });
         // ==========================================
         // News Functions
         // ==========================================
         var newsData = [];
         window.loadNews = function() {
-            // Berita telah di-render langsung menggunakan PHP dari server agar 100% stabil, permanen, dan tidak terkena issue caching browser!
+            $('#news-list').html('<tr><td colspan="4" class="px-6 py-6 text-center text-sm text-gray-400">Memuat berita...</td></tr>');
+            $.get('api.php?action=get_news&t=' + Date.now(), function(res) {
+                if (res.success) {
+                    newsData = res.data || [];
+                    var html = '';
+                    if (newsData.length === 0) {
+                        html = '<tr><td colspan="4" class="px-6 py-8 text-center text-sm text-gray-500">Belum ada berita. Klik "+ Tambah Berita" untuk membuat berita pertama.</td></tr>';
+                    } else {
+                        newsData.forEach(function(item) {
+                            var itemId = parseInt(item.id, 10);
+                            var thumb = item.thumbnail
+                                ? `<img src="../${escapeHtml(item.thumbnail)}" class="h-10 w-14 object-cover rounded-lg mr-3 border border-gray-200 shrink-0">`
+                                : `<div class="h-10 w-14 bg-gray-100 rounded-lg flex items-center justify-center mr-3 text-[11px] text-gray-400 shrink-0">No Img</div>`;
+                            html += `
+                            <tr class="hover:bg-gray-50 transition-colors">
+                                <td class="px-6 py-4">
+                                    <div class="flex items-center">
+                                        ${thumb}
+                                        <div class="min-w-0">
+                                            <div class="text-sm font-bold text-gray-900 line-clamp-1">${escapeHtml(item.title)}</div>
+                                            <div class="text-xs text-gray-500">${escapeHtml(item.created_at)}</div>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">
+                                    <span class="px-2.5 py-1 bg-blue-50 text-blue-600 rounded-full text-xs font-bold">${escapeHtml(item.category)}</span>
+                                </td>
+                                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">👁️ ${parseInt(item.views, 10) || 0} views</td>
+                                <td class="px-6 py-4 whitespace-nowrap text-right text-sm font-medium space-x-2">
+                                    <a href="../berita.php?slug=${encodeURIComponent(item.slug || '')}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 bg-emerald-50 text-emerald-700 hover:bg-emerald-100 px-2.5 py-1 rounded-md font-bold transition-colors">Lihat</a>
+                                    <button onclick="manageNewsPhotos(${itemId})" class="bg-blue-50 text-blue-600 hover:bg-blue-100 px-2.5 py-1 rounded-md font-bold transition-colors">Kelola Foto</button>
+                                    <button onclick="editNews(${itemId})" class="text-royal hover:text-blue-900 bg-gray-100 hover:bg-gray-200 px-2.5 py-1 rounded-md font-bold transition-colors">Edit</button>
+                                    <button onclick="deleteData('news', ${itemId})" class="text-red-600 hover:text-red-900 bg-red-50 hover:bg-red-100 px-2.5 py-1 rounded-md font-bold transition-colors">Hapus</button>
+                                </td>
+                            </tr>`;
+                        });
+                    }
+                    $('#news-list').html(html);
+                }
+            });
         };
 
         window.openNewsModal = function() {
@@ -2345,7 +2835,7 @@ requireAuth();
             document.getElementById('gallery-file-input').value = '';
         }
 
-        function compressImage(file, maxKb, callback) {
+        function compressImage(file, maxKb, callback, maxDim = 1200) {
             const reader = new FileReader();
             reader.readAsDataURL(file);
             reader.onload = function(event) {
@@ -2356,7 +2846,6 @@ requireAuth();
                     let width = img.width;
                     let height = img.height;
                     
-                    const maxDim = 1200;
                     if (width > maxDim || height > maxDim) {
                         if (width > height) {
                             height = Math.round((height * maxDim) / width);
@@ -2457,9 +2946,7 @@ requireAuth();
                     if(res.success) {
                         showToast(res.message);
                         closeModals();
-                        setTimeout(() => {
-                            window.location.reload();
-                        }, 500);
+                        loadNews();
                     } else {
                         showToast(res.message, true);
                     }
@@ -2486,7 +2973,7 @@ requireAuth();
                             var titleStr = item.title ? escapeHtml(item.title) : '<span class="text-gray-400 italic">Tanpa Judul</span>';
                             html += `
                             <div class="bg-gray-50 border border-gray-200 rounded-2xl p-4 flex flex-col gap-3 relative shadow-sm group hover:border-royal transition-all">
-                                <div class="aspect-square rounded-xl overflow-hidden relative border border-gray-100 bg-white">
+                                <div class="aspect-video rounded-xl overflow-hidden relative border border-gray-100 bg-white">
                                     <img src="../${escapeHtml(item.photo_path)}" class="w-full h-full object-cover">
                                 </div>
                                 <div class="space-y-1">
@@ -2560,9 +3047,9 @@ requireAuth();
             }
 
             if(file) {
-                compressImage(file, 500, function(blob) {
+                compressImage(file, 700, function(blob) {
                     submitBannerForm(blob);
-                });
+                }, 1600);
             } else {
                 submitBannerForm();
             }

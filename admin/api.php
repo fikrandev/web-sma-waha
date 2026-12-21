@@ -12,6 +12,7 @@ header('Content-Type: application/json; charset=utf-8');
 $method = $_SERVER['REQUEST_METHOD'];
 $action = $_GET['action'] ?? '';
 $db = getDB();
+ensure_website_schema();
 
 try {
     if ($method === 'GET') {
@@ -46,7 +47,15 @@ try {
                 echo json_encode(['success' => true, 'data' => $stmt->fetchAll()]);
                 break;
             case 'get_gallery':
-                $stmt = $db->query("SELECT * FROM gallery_items ORDER BY sort_order ASC");
+                $stmt = $db->query("SELECT g.*,
+                    COALESCE(NULLIF(g.cover_photo, ''), (
+                        SELECT gp.photo_path FROM gallery_photos gp
+                        WHERE gp.gallery_id = g.id
+                        ORDER BY gp.sort_order ASC, gp.id ASC
+                        LIMIT 1
+                    )) AS resolved_cover,
+                    (SELECT COUNT(*) FROM gallery_photos gp WHERE gp.gallery_id = g.id) AS photo_count
+                    FROM gallery_items g ORDER BY g.sort_order ASC, g.id ASC");
                 echo json_encode(['success' => true, 'data' => $stmt->fetchAll()]);
                 break;
             case 'get_gallery_detail':
@@ -82,14 +91,34 @@ try {
                 echo json_encode(['success' => true, 'data' => ['news' => $news, 'photos' => $photos]]);
                 break;
             case 'dashboard_stats':
-                $msg_count = $db->query("SELECT COUNT(*) FROM contact_messages WHERE is_read = 0")->fetchColumn();
-                $prog_count = $db->query("SELECT COUNT(*) FROM programs")->fetchColumn();
-                $testi_count = $db->query("SELECT COUNT(*) FROM testimonials")->fetchColumn();
+                get_hero_banners();
+                $msg_count = (int)$db->query("SELECT COUNT(*) FROM contact_messages WHERE is_read = 0")->fetchColumn();
+                $total_messages = (int)$db->query("SELECT COUNT(*) FROM contact_messages")->fetchColumn();
+                $prog_count = (int)$db->query("SELECT COUNT(*) FROM programs")->fetchColumn();
+                $testi_count = (int)$db->query("SELECT COUNT(*) FROM testimonials")->fetchColumn();
+                $pending_testi = (int)$db->query("SELECT COUNT(*) FROM testimonials WHERE is_active = 0")->fetchColumn();
+                $gallery_count = (int)$db->query("SELECT COUNT(*) FROM gallery_items")->fetchColumn();
+                $news_count = (int)$db->query("SELECT COUNT(*) FROM news")->fetchColumn();
+                $banner_count = (int)$db->query("SELECT COUNT(*) FROM hero_banners")->fetchColumn();
+                $recent_messages = $db->query("SELECT id, name, email, wa, message, is_read, created_at FROM contact_messages ORDER BY created_at DESC LIMIT 5")->fetchAll();
+                $pending_list = $db->query("SELECT id, name, initials, photo_path, role, message, rating FROM testimonials WHERE is_active = 0 ORDER BY id DESC LIMIT 5")->fetchAll();
                 echo json_encode(['success' => true, 'data' => [
                     'unread_messages' => $msg_count,
+                    'total_messages' => $total_messages,
                     'total_programs' => $prog_count,
-                    'total_testimonials' => $testi_count
+                    'total_testimonials' => $testi_count,
+                    'pending_testimonials' => $pending_testi,
+                    'total_gallery' => $gallery_count,
+                    'total_news' => $news_count,
+                    'total_banners' => $banner_count,
+                    'recent_messages' => $recent_messages,
+                    'pending_testimonials_list' => $pending_list
                 ]]);
+                break;
+            case 'get_admin_profile':
+                $stmt = $db->prepare("SELECT id, username, name, created_at, updated_at FROM admins WHERE id = ? LIMIT 1");
+                $stmt->execute([$_SESSION['admin_id']]);
+                echo json_encode(['success' => true, 'data' => $stmt->fetch()]);
                 break;
             case 'get_banners':
                 get_hero_banners();
@@ -248,18 +277,97 @@ try {
                 echo json_encode(['success' => true, 'message' => 'Fitur unggulan berhasil dihapus.']);
                 break;
 
+            case 'change_password':
+                $adminId = (int)$_SESSION['admin_id'];
+                $displayName = trim((string)($input['name'] ?? ''));
+                $currentPassword = (string)($input['current_password'] ?? '');
+                $newPassword = (string)($input['new_password'] ?? '');
+                $confirmPassword = (string)($input['confirm_password'] ?? '');
+
+                $stmt = $db->prepare("SELECT id, name, password FROM admins WHERE id = ? LIMIT 1");
+                $stmt->execute([$adminId]);
+                $admin = $stmt->fetch();
+                if (!$admin) {
+                    http_response_code(404);
+                    echo json_encode(['success' => false, 'message' => 'Akun admin tidak ditemukan.']);
+                    exit;
+                }
+
+                if ($currentPassword === '' || $newPassword === '' || $confirmPassword === '') {
+                    http_response_code(400);
+                    echo json_encode(['success' => false, 'message' => 'Password lama, password baru, dan konfirmasi wajib diisi.']);
+                    exit;
+                }
+
+                if (!password_verify($currentPassword, $admin['password'])) {
+                    http_response_code(400);
+                    echo json_encode(['success' => false, 'message' => 'Password lama tidak sesuai.']);
+                    exit;
+                }
+
+                if (strlen($newPassword) < 6) {
+                    http_response_code(400);
+                    echo json_encode(['success' => false, 'message' => 'Password baru minimal 6 karakter.']);
+                    exit;
+                }
+
+                if ($newPassword !== $confirmPassword) {
+                    http_response_code(400);
+                    echo json_encode(['success' => false, 'message' => 'Konfirmasi password baru tidak cocok.']);
+                    exit;
+                }
+
+                $finalName = $displayName !== '' ? $displayName : $admin['name'];
+                $hashed = password_hash($newPassword, PASSWORD_DEFAULT);
+                $up = $db->prepare("UPDATE admins SET name = ?, password = ? WHERE id = ?");
+                $up->execute([$finalName, $hashed, $adminId]);
+                $_SESSION['admin_name'] = $finalName;
+
+                echo json_encode(['success' => true, 'message' => 'Password admin berhasil diperbarui.']);
+                break;
+
             case 'save_program':
-                if (empty($input['id'])) {
-                    $stmt = $db->prepare("INSERT INTO programs (category, icon, emoji, icon_bg, icon_color, title, description, sort_order, is_active) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)");
-                    $stmt->execute([$input['category'], $input['icon'], $input['emoji'], $input['icon_bg'], $input['icon_color'], $input['title'], $input['description'], $input['sort_order'] ?? 0, 1]);
+                $id = $input['id'] ?? '';
+                $photoPath = $input['existing_photo'] ?? null;
+                $removePhoto = !empty($input['remove_photo']);
+
+                if ($removePhoto && !empty($photoPath)) {
+                    safe_unlink_relative($photoPath);
+                    $photoPath = null;
+                }
+
+                if (isset($_FILES['photo']) && $_FILES['photo']['error'] !== UPLOAD_ERR_NO_FILE) {
+                    $checkImg = validate_image_upload($_FILES['photo']);
+                    if (!$checkImg['ok']) {
+                        http_response_code(400);
+                        echo json_encode(['success' => false, 'message' => 'Foto Program: ' . $checkImg['error']]);
+                        exit;
+                    }
+                    $uploadDir = __DIR__ . '/../assets/images/programs/';
+                    if (!is_dir($uploadDir)) mkdir($uploadDir, 0755, true);
+                    $filename = 'prog_' . time() . '_' . bin2hex(random_bytes(3)) . '.' . $checkImg['ext'];
+                    if (move_uploaded_file($_FILES['photo']['tmp_name'], $uploadDir . $filename)) {
+                        if (!empty($photoPath)) safe_unlink_relative($photoPath);
+                        $photoPath = 'assets/images/programs/' . $filename;
+                    }
+                }
+
+                if (empty($id)) {
+                    $stmt = $db->prepare("INSERT INTO programs (category, icon, emoji, icon_bg, icon_color, title, description, photo_path, sort_order, is_active) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)");
+                    $stmt->execute([$input['category'] ?? 'akademik', $input['icon'] ?? '', $input['emoji'] ?? '', $input['icon_bg'] ?? 'bg-blue-50', $input['icon_color'] ?? 'text-royal', $input['title'] ?? '', $input['description'] ?? '', $photoPath, $input['sort_order'] ?? 0, 1]);
                 } else {
-                    $stmt = $db->prepare("UPDATE programs SET category=?, icon=?, emoji=?, icon_bg=?, icon_color=?, title=?, description=?, sort_order=? WHERE id=?");
-                    $stmt->execute([$input['category'], $input['icon'], $input['emoji'], $input['icon_bg'], $input['icon_color'], $input['title'], $input['description'], $input['sort_order'] ?? 0, $input['id']]);
+                    $stmt = $db->prepare("UPDATE programs SET category=?, icon=?, emoji=?, icon_bg=?, icon_color=?, title=?, description=?, photo_path=?, sort_order=? WHERE id=?");
+                    $stmt->execute([$input['category'] ?? 'akademik', $input['icon'] ?? '', $input['emoji'] ?? '', $input['icon_bg'] ?? 'bg-blue-50', $input['icon_color'] ?? 'text-royal', $input['title'] ?? '', $input['description'] ?? '', $photoPath, $input['sort_order'] ?? 0, $id]);
                 }
                 echo json_encode(['success' => true, 'message' => 'Program berhasil disimpan.']);
                 break;
 
             case 'delete_program':
+                $old = $db->prepare("SELECT photo_path FROM programs WHERE id=?");
+                $old->execute([$input['id']]);
+                $oldRow = $old->fetch();
+                if ($oldRow && !empty($oldRow['photo_path'])) safe_unlink_relative($oldRow['photo_path']);
+
                 $stmt = $db->prepare("DELETE FROM programs WHERE id=?");
                 $stmt->execute([$input['id']]);
                 echo json_encode(['success' => true, 'message' => 'Program berhasil dihapus.']);
@@ -283,18 +391,48 @@ try {
                 break;
 
             case 'save_testimonial':
+                $id = $input['id'] ?? '';
                 $is_active = isset($input['is_active']) ? (int)$input['is_active'] : 1;
-                if (empty($input['id'])) {
-                    $stmt = $db->prepare("INSERT INTO testimonials (name, initials, role, message, rating, card_style, sort_order, is_active) VALUES (?, ?, ?, ?, ?, ?, ?, ?)");
-                    $stmt->execute([$input['name'], $input['initials'], $input['role'], $input['message'], $input['rating'], $input['card_style'], $input['sort_order'] ?? 0, $is_active]);
+                $photoPath = $input['existing_photo'] ?? null;
+                $removePhoto = !empty($input['remove_photo']);
+
+                if ($removePhoto && !empty($photoPath)) {
+                    safe_unlink_relative($photoPath);
+                    $photoPath = null;
+                }
+
+                if (isset($_FILES['photo']) && $_FILES['photo']['error'] !== UPLOAD_ERR_NO_FILE) {
+                    $checkImg = validate_image_upload($_FILES['photo']);
+                    if (!$checkImg['ok']) {
+                        http_response_code(400);
+                        echo json_encode(['success' => false, 'message' => 'Foto Testimoni: ' . $checkImg['error']]);
+                        exit;
+                    }
+                    $uploadDir = __DIR__ . '/../assets/images/testimonials/';
+                    if (!is_dir($uploadDir)) mkdir($uploadDir, 0755, true);
+                    $filename = 'testi_' . time() . '_' . bin2hex(random_bytes(3)) . '.' . $checkImg['ext'];
+                    if (move_uploaded_file($_FILES['photo']['tmp_name'], $uploadDir . $filename)) {
+                        if (!empty($photoPath)) safe_unlink_relative($photoPath);
+                        $photoPath = 'assets/images/testimonials/' . $filename;
+                    }
+                }
+
+                if (empty($id)) {
+                    $stmt = $db->prepare("INSERT INTO testimonials (name, initials, photo_path, role, message, rating, card_style, sort_order, is_active) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)");
+                    $stmt->execute([$input['name'] ?? '', $input['initials'] ?? '', $photoPath, $input['role'] ?? '', $input['message'] ?? '', $input['rating'] ?? 5, $input['card_style'] ?? 'white', $input['sort_order'] ?? 0, $is_active]);
                 } else {
-                    $stmt = $db->prepare("UPDATE testimonials SET name=?, initials=?, role=?, message=?, rating=?, card_style=?, sort_order=?, is_active=? WHERE id=?");
-                    $stmt->execute([$input['name'], $input['initials'], $input['role'], $input['message'], $input['rating'], $input['card_style'], $input['sort_order'] ?? 0, $is_active, $input['id']]);
+                    $stmt = $db->prepare("UPDATE testimonials SET name=?, initials=?, photo_path=?, role=?, message=?, rating=?, card_style=?, sort_order=?, is_active=? WHERE id=?");
+                    $stmt->execute([$input['name'] ?? '', $input['initials'] ?? '', $photoPath, $input['role'] ?? '', $input['message'] ?? '', $input['rating'] ?? 5, $input['card_style'] ?? 'white', $input['sort_order'] ?? 0, $is_active, $id]);
                 }
                 echo json_encode(['success' => true, 'message' => 'Testimoni berhasil disimpan.']);
                 break;
 
             case 'delete_testimonial':
+                $old = $db->prepare("SELECT photo_path FROM testimonials WHERE id=?");
+                $old->execute([$input['id']]);
+                $oldRow = $old->fetch();
+                if ($oldRow && !empty($oldRow['photo_path'])) safe_unlink_relative($oldRow['photo_path']);
+
                 $stmt = $db->prepare("DELETE FROM testimonials WHERE id=?");
                 $stmt->execute([$input['id']]);
                 echo json_encode(['success' => true, 'message' => 'Testimoni berhasil dihapus.']);
@@ -312,14 +450,60 @@ try {
                 break;
 
             case 'save_gallery':
-                if (empty($input['id'])) {
-                    $stmt = $db->prepare("INSERT INTO gallery_items (icon, title, subtitle, gradient_from, gradient_to, text_color, icon_color, subtitle_color, sort_order) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)");
-                    $stmt->execute([$input['icon'], $input['title'], $input['subtitle'], $input['gradient_from'], $input['gradient_to'], $input['text_color'], $input['icon_color'], $input['subtitle_color'], $input['sort_order'] ?? 0]);
+                $id = $input['id'] ?? '';
+                $coverPhoto = $input['existing_cover'] ?? null;
+                $removeCover = !empty($input['remove_cover']);
+
+                if ($removeCover) {
+                    $coverPhoto = null;
+                }
+
+                if (isset($_FILES['cover_photo']) && $_FILES['cover_photo']['error'] !== UPLOAD_ERR_NO_FILE) {
+                    $checkImg = validate_image_upload($_FILES['cover_photo']);
+                    if (!$checkImg['ok']) {
+                        http_response_code(400);
+                        echo json_encode(['success' => false, 'message' => 'Cover Galeri: ' . $checkImg['error']]);
+                        exit;
+                    }
+                    $uploadDir = __DIR__ . '/../assets/images/gallery/';
+                    if (!is_dir($uploadDir)) mkdir($uploadDir, 0755, true);
+                    $filename = 'cover_' . time() . '_' . bin2hex(random_bytes(3)) . '.' . $checkImg['ext'];
+                    if (move_uploaded_file($_FILES['cover_photo']['tmp_name'], $uploadDir . $filename)) {
+                        $coverPhoto = 'assets/images/gallery/' . $filename;
+                    }
+                }
+
+                $icon = !empty($input['icon']) ? $input['icon'] : 'camera';
+                $gradientFrom = !empty($input['gradient_from']) ? $input['gradient_from'] : 'from-royal';
+                $gradientTo = !empty($input['gradient_to']) ? $input['gradient_to'] : 'to-blue-600';
+                $textColor = !empty($input['text_color']) ? $input['text_color'] : 'text-white';
+                $iconColor = !empty($input['icon_color']) ? $input['icon_color'] : 'text-yellow-400';
+                $subtitleColor = !empty($input['subtitle_color']) ? $input['subtitle_color'] : 'text-blue-200';
+
+                if (empty($id)) {
+                    $stmt = $db->prepare("INSERT INTO gallery_items (icon, title, subtitle, cover_photo, gradient_from, gradient_to, text_color, icon_color, subtitle_color, sort_order) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)");
+                    $stmt->execute([$icon, $input['title'] ?? '', $input['subtitle'] ?? '', $coverPhoto, $gradientFrom, $gradientTo, $textColor, $iconColor, $subtitleColor, $input['sort_order'] ?? 0]);
                 } else {
-                    $stmt = $db->prepare("UPDATE gallery_items SET icon=?, title=?, subtitle=?, gradient_from=?, gradient_to=?, text_color=?, icon_color=?, subtitle_color=?, sort_order=? WHERE id=?");
-                    $stmt->execute([$input['icon'], $input['title'], $input['subtitle'], $input['gradient_from'], $input['gradient_to'], $input['text_color'], $input['icon_color'], $input['subtitle_color'], $input['sort_order'] ?? 0, $input['id']]);
+                    $stmt = $db->prepare("UPDATE gallery_items SET icon=?, title=?, subtitle=?, cover_photo=?, gradient_from=?, gradient_to=?, text_color=?, icon_color=?, subtitle_color=?, sort_order=? WHERE id=?");
+                    $stmt->execute([$icon, $input['title'] ?? '', $input['subtitle'] ?? '', $coverPhoto, $gradientFrom, $gradientTo, $textColor, $iconColor, $subtitleColor, $input['sort_order'] ?? 0, $id]);
                 }
                 echo json_encode(['success' => true, 'message' => 'Galeri berhasil disimpan.']);
+                break;
+
+            case 'set_gallery_cover':
+                $galleryId = (int)($input['gallery_id'] ?? 0);
+                $photoId = (int)($input['photo_id'] ?? 0);
+                $stmt = $db->prepare("SELECT photo_path FROM gallery_photos WHERE id = ? AND gallery_id = ?");
+                $stmt->execute([$photoId, $galleryId]);
+                $photo = $stmt->fetch();
+                if (!$photo) {
+                    http_response_code(404);
+                    echo json_encode(['success' => false, 'message' => 'Foto tidak ditemukan dalam galeri ini.']);
+                    exit;
+                }
+                $up = $db->prepare("UPDATE gallery_items SET cover_photo = ? WHERE id = ?");
+                $up->execute([$photo['photo_path'], $galleryId]);
+                echo json_encode(['success' => true, 'message' => 'Foto berhasil dijadikan cover galeri.', 'cover_photo' => $photo['photo_path']]);
                 break;
 
             case 'delete_gallery':

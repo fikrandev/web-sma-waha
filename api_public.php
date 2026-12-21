@@ -43,7 +43,22 @@ if ($action === 'submit_testimonial') {
     }
     if ($initials === '') $initials = 'U';
 
+    $photoPath = null;
+    if (isset($_FILES['photo']) && $_FILES['photo']['error'] !== UPLOAD_ERR_NO_FILE) {
+        $checkImg = validate_image_upload($_FILES['photo'], false, 3145728); // maks 3MB
+        if (!$checkImg['ok']) {
+            json_response(['success' => false, 'message' => 'Foto: ' . $checkImg['error']], 400);
+        }
+        $uploadDir = __DIR__ . '/assets/images/testimonials/';
+        if (!is_dir($uploadDir)) mkdir($uploadDir, 0755, true);
+        $filename = 'pub_testi_' . time() . '_' . bin2hex(random_bytes(3)) . '.' . $checkImg['ext'];
+        if (move_uploaded_file($_FILES['photo']['tmp_name'], $uploadDir . $filename)) {
+            $photoPath = 'assets/images/testimonials/' . $filename;
+        }
+    }
+
     try {
+        ensure_website_schema();
         $db = getDB();
         
         // Cek jumlah baris untuk sort_order
@@ -52,8 +67,8 @@ if ($action === 'submit_testimonial') {
         $sort_order = $max_sort ? ((int)$max_sort + 1) : 1;
         
         // Simpan ke DB dengan is_active = 0, card_style default white
-        $stmt = $db->prepare("INSERT INTO testimonials (name, initials, role, message, rating, card_style, sort_order, is_active) VALUES (?, ?, ?, ?, ?, 'white', ?, 0)");
-        $stmt->execute([$name, $initials, $role, $message, $rating, $sort_order]);
+        $stmt = $db->prepare("INSERT INTO testimonials (name, initials, photo_path, role, message, rating, card_style, sort_order, is_active) VALUES (?, ?, ?, ?, ?, ?, 'white', ?, 0)");
+        $stmt->execute([$name, $initials, $photoPath, $role, $message, $rating, $sort_order]);
         if (session_status() === PHP_SESSION_ACTIVE) {
             $_SESSION['last_testimonial_ts'] = time();
         }

@@ -33,7 +33,47 @@ function setting_val($settings, $key, $default = '') {
 $school_name = setting_val($settings, 'school_name', 'SMA Negeri 1 Nusantara');
 $short_name = setting_val($settings, 'school_short_name', 'SMA Nusantara');
 $tagline = setting_val($settings, 'tagline', 'Membentuk generasi unggul...');
+$hero_welcome_prefix = setting_val($settings, 'hero_welcome_prefix', 'Selamat Datang di');
+$cta_text = setting_val($settings, 'cta_button_text', 'Daftar Sekarang');
+$cta_raw_url = trim((string)($settings['cta_button_url'] ?? ''));
+$cta_safe_url = ($cta_raw_url !== '' && safe_url($cta_raw_url, '') !== '') ? safe_url($cta_raw_url) : '';
 $footer_programs = array_slice(get_programs(), 0, 5);
+
+function render_program_card($p) {
+    $hasPhoto = !empty($p['photo_path']);
+    ob_start();
+    if ($hasPhoto): ?>
+    <div class="bg-white rounded-2xl overflow-hidden card-hover border border-gray-100 flex flex-col group">
+      <div class="relative aspect-[16/10] overflow-hidden bg-gray-100">
+        <img src="<?= sanitize($p['photo_path']) ?>" loading="lazy" alt="<?= sanitize($p['title']) ?>" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+        <div class="absolute bottom-3 left-3 w-10 h-10 rounded-xl <?= sanitize($p['icon_bg'] ?: 'bg-white/95') ?> backdrop-blur-sm shadow-md flex items-center justify-center text-lg">
+          <?php if (!empty($p['emoji'])): ?>
+            <?= sanitize($p['emoji']) ?>
+          <?php else: ?>
+            <?= svg_icon($p['icon'] ?: 'star', 'w-5 h-5 ' . sanitize($p['icon_color'] ?: 'text-royal')) ?>
+          <?php endif; ?>
+        </div>
+      </div>
+      <div class="p-6 flex-1 flex flex-col">
+        <h3 class="font-bold text-gray-900 text-base"><?= sanitize($p['title']) ?></h3>
+        <p class="text-gray-500 text-sm mt-2 leading-relaxed"><?= sanitize($p['description']) ?></p>
+      </div>
+    </div>
+    <?php else: ?>
+    <div class="bg-white rounded-2xl p-6 card-hover border border-gray-100">
+      <div class="w-12 h-12 rounded-xl <?= sanitize($p['icon_bg'] ?: 'bg-blue-50') ?> flex items-center justify-center mb-4 text-xl">
+        <?php if (!empty($p['emoji'])): ?>
+          <?= sanitize($p['emoji']) ?>
+        <?php else: ?>
+          <?= svg_icon($p['icon'] ?: 'star', 'w-6 h-6 ' . sanitize($p['icon_color'] ?: 'text-royal')) ?>
+        <?php endif; ?>
+      </div>
+      <h3 class="font-bold text-gray-900"><?= sanitize($p['title']) ?></h3>
+      <p class="text-gray-500 text-sm mt-2"><?= sanitize($p['description']) ?></p>
+    </div>
+    <?php endif;
+    return ob_get_clean();
+}
 ?>
 <!doctype html>
 <html lang="id" class="h-full scroll-smooth">
@@ -89,9 +129,15 @@ $footer_programs = array_slice(get_programs(), 0, 5);
             <a href="#galeri" class="nav-link text-white/80 hover:text-white text-sm font-medium">Galeri</a>
             <a href="#berita" class="nav-link text-white/80 hover:text-white text-sm font-medium">Berita</a>
             <a href="#kontak" class="nav-link text-white/80 hover:text-white text-sm font-medium">Kontak</a>
+            <?php if ($cta_safe_url): ?>
+            <a href="<?= $cta_safe_url ?>" target="_blank" rel="noopener noreferrer" class="btn-primary text-royal font-bold text-sm px-5 py-2.5 rounded-full inline-flex items-center gap-1.5">
+              <?= sanitize($cta_text) ?>
+            </a>
+            <?php else: ?>
             <button class="btn-primary text-royal font-bold text-sm px-5 py-2.5 rounded-full" onclick="document.getElementById('kontak').scrollIntoView({behavior:'smooth'})">
-              <?= sanitize($settings['cta_button_text'] ?? 'Daftar Sekarang') ?>
+              <?= sanitize($cta_text) ?>
             </button>
+            <?php endif; ?>
           </div>
           <button class="md:hidden text-white p-2" onclick="toggleMobile()">
             <?= svg_icon('menu', 'w-6 h-6') ?>
@@ -107,86 +153,102 @@ $footer_programs = array_slice(get_programs(), 0, 5);
           <a href="#galeri" onclick="closeMobile()" class="text-white/80 hover:text-white py-2 text-sm font-medium">Galeri</a>
           <a href="#berita" onclick="closeMobile()" class="text-white/80 hover:text-white py-2 text-sm font-medium">Berita</a>
           <a href="#kontak" onclick="closeMobile()" class="text-white/80 hover:text-white py-2 text-sm font-medium">Kontak</a>
+          <?php if ($cta_safe_url): ?>
+          <a href="<?= $cta_safe_url ?>" target="_blank" rel="noopener noreferrer" onclick="closeMobile()" class="btn-primary text-royal font-bold text-sm px-5 py-2.5 rounded-full mt-2 text-center">
+            <?= sanitize($cta_text) ?>
+          </a>
+          <?php else: ?>
           <button class="btn-primary text-royal font-bold text-sm px-5 py-2.5 rounded-full mt-2" onclick="closeMobile(); document.getElementById('kontak').scrollIntoView({behavior:'smooth'})">
-            <?= sanitize($settings['cta_button_text'] ?? 'Daftar Sekarang') ?>
+            <?= sanitize($cta_text) ?>
           </button>
+          <?php endif; ?>
         </div>
       </div>
     </nav>
 
     <!-- HERO -->
     <section id="beranda" class="hero-bg relative overflow-hidden" style="min-height: 100%;">
-      <div class="blob-shape w-72 h-72 top-10 right-10" style="top:5%; right:5%;"></div>
-      <div class="blob-shape w-96 h-96" style="bottom:10%; left:-5%; animation-delay: 4s;"></div>
-      <!-- Decorative circles -->
-      <div class="absolute top-20 right-20 w-3 h-3 rounded-full bg-yellow-400/40 anim-float"></div>
-      <div class="absolute top-40 right-40 w-2 h-2 rounded-full bg-blue-300/30 anim-float delay-2"></div>
-      <div class="absolute bottom-32 left-20 w-4 h-4 rounded-full bg-yellow-400/20 anim-float delay-4"></div>
-      
-      <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col justify-center" style="min-height: 100vh; padding-top: 120px; padding-bottom: 80px;">
-        <div class="grid lg:grid-cols-2 gap-8 lg:gap-12 items-center">
-          <div>
-            <div class="anim-fade-up inline-flex items-center gap-2 bg-white/10 backdrop-blur-sm border border-white/20 rounded-full px-4 py-2 mb-6">
-              <span class="w-2 h-2 rounded-full bg-green-400 animate-pulse"></span>
-              <span class="text-white/90 text-xs sm:text-sm font-medium"><?= sanitize($settings['hero_banner_text'] ?? '') ?></span>
+      <?php if (!empty($hero_banners)): ?>
+        <!-- Full-bleed School Building / Hero Photo Slideshow -->
+        <div id="hero-bg-slider" class="absolute inset-0 z-0 overflow-hidden">
+          <?php foreach ($hero_banners as $idx => $banner): ?>
+            <div class="hero-bg-slide absolute inset-0 transition-opacity duration-1000 ease-in-out <?= $idx === 0 ? 'opacity-100' : 'opacity-0' ?>" data-slide-idx="<?= $idx ?>" data-title="<?= sanitize($banner['title']) ?>">
+              <img src="<?= sanitize($banner['photo_path']) ?>" alt="<?= sanitize($banner['title'] ?: $school_name) ?>" class="w-full h-full object-cover object-center scale-[1.01]">
             </div>
-            <h1 class="anim-fade-up delay-1 text-4xl sm:text-5xl lg:text-6xl font-extrabold text-white leading-tight" style="font-family: 'Sora', sans-serif;">
+          <?php endforeach; ?>
+          <!-- Royal Blue Left-to-Right Blend Overlay -->
+          <div class="absolute inset-0" style="background: linear-gradient(95deg, rgba(15,37,87,0.97) 0%, rgba(26,58,143,0.92) 38%, rgba(26,58,143,0.58) 64%, rgba(15,37,87,0.18) 100%);"></div>
+          <div class="absolute inset-0 bg-gradient-to-t from-[#0f2557]/80 via-transparent to-[#0f2557]/40 md:hidden"></div>
+        </div>
+      <?php else: ?>
+        <div class="blob-shape w-72 h-72 top-10 right-10" style="top:5%; right:5%;"></div>
+        <div class="blob-shape w-96 h-96" style="bottom:10%; left:-5%; animation-delay: 4s;"></div>
+        <div class="absolute top-20 right-20 w-3 h-3 rounded-full bg-yellow-400/40 anim-float"></div>
+        <div class="absolute top-40 right-40 w-2 h-2 rounded-full bg-blue-300/30 anim-float delay-2"></div>
+        <div class="absolute bottom-32 left-20 w-4 h-4 rounded-full bg-yellow-400/20 anim-float delay-4"></div>
+      <?php endif; ?>
+      
+      <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col justify-center" style="min-height: 100vh; padding-top: 120px; padding-bottom: 90px;">
+        <div class="grid <?= !empty($hero_banners) ? 'lg:grid-cols-12' : 'lg:grid-cols-2' ?> gap-8 lg:gap-12 items-center">
+          <div class="<?= !empty($hero_banners) ? 'lg:col-span-7' : '' ?>">
+            <?php if (!empty($settings['hero_banner_text'])): ?>
+            <div class="anim-fade-up inline-flex items-center gap-2 bg-white/15 backdrop-blur-md border border-white/25 rounded-full px-4 py-2 mb-5 shadow-sm">
+              <span class="w-2 h-2 rounded-full bg-green-400 animate-pulse"></span>
+              <span class="text-white text-xs sm:text-sm font-medium"><?= sanitize($settings['hero_banner_text']) ?></span>
+            </div>
+            <?php endif; ?>
+
+            <?php if (!empty($hero_welcome_prefix)): ?>
+            <p class="anim-fade-up delay-1 text-lg sm:text-2xl font-bold text-white/95 mb-1" style="font-family: 'Sora', sans-serif;">
+              <?= sanitize($hero_welcome_prefix) ?>
+            </p>
+            <?php endif; ?>
+
+            <h1 class="anim-fade-up delay-1 text-4xl sm:text-5xl lg:text-6xl font-extrabold text-white leading-tight drop-shadow-sm" style="font-family: 'Sora', sans-serif;">
               <?php
-                $parts = explode(' ', $school_name);
-                $last = array_pop($parts);
-                echo sanitize(implode(' ', $parts)) . ' <span class="text-yellow-400">' . sanitize($last) . '</span>';
+                $parts = explode(' ', trim($school_name));
+                if (count($parts) >= 2) {
+                    $firstPart = implode(' ', array_slice($parts, 0, min(2, count($parts) - 1)));
+                    $restPart = implode(' ', array_slice($parts, min(2, count($parts) - 1)));
+                    echo '<span class="text-yellow-400">' . sanitize($firstPart) . '</span> <span class="text-white">' . sanitize($restPart) . '</span>';
+                } else {
+                    echo '<span class="text-yellow-400">' . sanitize($school_name) . '</span>';
+                }
               ?>
             </h1>
-            <p class="anim-fade-up delay-2 mt-4 sm:mt-6 text-base sm:text-lg text-blue-100/90 leading-relaxed max-w-lg">
+            <p class="anim-fade-up delay-2 mt-4 sm:mt-5 text-base sm:text-lg text-blue-50/95 leading-relaxed max-w-xl drop-shadow-sm">
               <?= sanitize($tagline) ?>
             </p>
             <div class="anim-fade-up delay-3 flex flex-wrap gap-3 sm:gap-4 mt-8">
-              <button onclick="document.getElementById('kontak').scrollIntoView({behavior:'smooth'})" class="btn-primary anim-pulse-glow text-royal font-bold text-sm sm:text-base px-6 sm:px-8 py-3 sm:py-4 rounded-full flex items-center gap-2">
-                <?= sanitize($settings['cta_button_text'] ?? '') ?> <?= svg_icon('arrow-right', 'w-4 h-4 sm:w-5 sm:h-5') ?>
+              <?php if ($cta_safe_url): ?>
+              <a href="<?= $cta_safe_url ?>" target="_blank" rel="noopener noreferrer" class="btn-primary anim-pulse-glow text-royal font-bold text-sm sm:text-base px-6 sm:px-8 py-3.5 sm:py-4 rounded-full inline-flex items-center gap-2 shadow-xl">
+                <?= sanitize($cta_text) ?> <?= svg_icon('arrow-right', 'w-4 h-4 sm:w-5 sm:h-5') ?>
+              </a>
+              <?php else: ?>
+              <button onclick="document.getElementById('kontak').scrollIntoView({behavior:'smooth'})" class="btn-primary anim-pulse-glow text-royal font-bold text-sm sm:text-base px-6 sm:px-8 py-3.5 sm:py-4 rounded-full flex items-center gap-2 shadow-xl">
+                <?= sanitize($cta_text) ?> <?= svg_icon('arrow-right', 'w-4 h-4 sm:w-5 sm:h-5') ?>
               </button>
+              <?php endif; ?>
+              <a href="#tentang" class="bg-white/15 hover:bg-white/25 backdrop-blur-md text-white border border-white/30 font-semibold text-sm sm:text-base px-6 py-3.5 sm:py-4 rounded-full inline-flex items-center gap-2 transition-all">
+                Pelajari Lebih Lanjut
+              </a>
             </div>
           </div>
-          <!-- Hero Illustration / Auto-sliding Photo Banner -->
+
+          <?php if (empty($hero_banners)): ?>
+          <!-- Default Illustration Fallback when no Hero Building Photos uploaded yet -->
           <div class="anim-scale-in delay-4 flex justify-center order-first lg:order-none mb-8 lg:mb-0">
             <div class="relative">
               <div class="w-80 h-80 rounded-3xl bg-gradient-to-br from-blue-500/30 to-yellow-400/20 backdrop-blur-sm border border-white/20 overflow-hidden relative shadow-2xl anim-float">
-                <?php if (!empty($hero_banners)): ?>
-                  <!-- Dynamic Banner Slider -->
-                  <div id="hero-carousel" class="w-full h-full relative overflow-hidden">
-                    <div class="carousel-inner flex transition-transform duration-700 ease-in-out h-full w-full">
-                      <?php foreach ($hero_banners as $idx => $banner): ?>
-                        <div class="w-full h-full flex-shrink-0 relative cursor-pointer hover:brightness-105 transition-all banner-slide-item" data-idx="<?= $idx ?>" data-img="<?= sanitize($banner['photo_path']) ?>" data-title="<?= sanitize($banner['title']) ?>">
-                          <img src="<?= sanitize($banner['photo_path']) ?>" class="w-full h-full object-cover rounded-3xl" alt="Banner Image">
-                          <?php if (!empty($banner['title'])): ?>
-                            <div class="absolute bottom-0 left-0 w-full bg-gradient-to-t from-black/80 via-black/40 to-transparent p-4 text-center">
-                              <p class="text-white font-bold text-sm" style="font-family:'Sora',sans-serif;"><?= sanitize($banner['title']) ?></p>
-                            </div>
-                          <?php endif; ?>
-                        </div>
-                      <?php endforeach; ?>
+                <div class="w-full h-full flex items-center justify-center p-6 text-center">
+                  <div>
+                    <div class="w-24 h-24 mx-auto rounded-2xl bg-gradient-to-br from-yellow-400 to-amber-500 flex items-center justify-center mb-4 shadow-2xl">
+                      <?= svg_icon('book-open', 'w-12 h-12 text-royal') ?>
                     </div>
-                    
-                    <!-- Carousel Indicators -->
-                    <?php if (count($hero_banners) > 1): ?>
-                      <div class="absolute bottom-3 left-1/2 transform -translate-x-1/2 flex gap-1.5 z-10">
-                        <?php foreach ($hero_banners as $idx => $banner): ?>
-                          <span class="carousel-dot w-2 h-2 rounded-full bg-white/40 cursor-pointer transition-all <?= $idx === 0 ? 'bg-white w-4' : '' ?>" data-slide="<?= $idx ?>"></span>
-                        <?php endforeach; ?>
-                      </div>
-                    <?php endif; ?>
+                    <p class="text-white font-bold text-xl" style="font-family:'Sora',sans-serif;"><?= sanitize($settings['hero_illustration_title'] ?? 'Raih Mimpimu') ?></p>
+                    <p class="text-blue-200 text-sm mt-1"><?= sanitize($settings['hero_illustration_subtitle'] ?? 'Bersama Kami') ?></p>
                   </div>
-                <?php else: ?>
-                  <!-- Default Illustration Fallback -->
-                  <div class="w-full h-full flex items-center justify-center p-6 text-center">
-                    <div>
-                      <div class="w-24 h-24 mx-auto rounded-2xl bg-gradient-to-br from-yellow-400 to-amber-500 flex items-center justify-center mb-4 shadow-2xl">
-                        <?= svg_icon('book-open', 'w-12 h-12 text-royal') ?>
-                      </div>
-                      <p class="text-white font-bold text-xl" style="font-family:'Sora',sans-serif;"><?= sanitize($settings['hero_illustration_title'] ?? 'Raih Mimpimu') ?></p>
-                      <p class="text-blue-200 text-sm mt-1"><?= sanitize($settings['hero_illustration_subtitle'] ?? 'Bersama Kami') ?></p>
-                    </div>
-                  </div>
-                <?php endif; ?>
+                </div>
               </div>
               <div class="absolute -top-4 -right-4 w-16 h-16 rounded-xl bg-yellow-400 flex items-center justify-center shadow-lg anim-float delay-2">
                 <?= svg_icon('trophy', 'w-8 h-8 text-royal') ?>
@@ -196,21 +258,32 @@ $footer_programs = array_slice(get_programs(), 0, 5);
               </div>
             </div>
           </div>
+          <?php endif; ?>
         </div>
         
-        <!-- Stats -->
-        <div id="stat-students" class="anim-fade-up delay-5 mt-12 lg:mt-16 grid grid-cols-3 gap-4 max-w-2xl">
-          <?php foreach($stats as $stat): ?>
-          <div class="text-center bg-white/10 backdrop-blur-sm rounded-2xl p-4 border border-white/10">
-            <p class="counter text-2xl sm:text-3xl font-extrabold text-yellow-400" data-target="<?= $stat['stat_value'] ?>">0</p>
-            <p class="text-blue-200 text-xs sm:text-sm mt-1"><?= sanitize($stat['stat_label']) ?></p>
+        <!-- Stats & Optional Slide Indicators -->
+        <div class="mt-12 lg:mt-16 flex flex-col sm:flex-row sm:items-end justify-between gap-6">
+          <div id="stat-students" class="anim-fade-up delay-5 grid grid-cols-3 gap-3 sm:gap-4 max-w-2xl w-full">
+            <?php foreach($stats as $stat): ?>
+            <div class="text-center bg-royal/45 backdrop-blur-md rounded-2xl p-3.5 sm:p-4 border border-white/20 shadow-lg">
+              <p class="counter text-2xl sm:text-3xl font-extrabold text-yellow-400" data-target="<?= (int)$stat['stat_value'] ?>">0</p>
+              <p class="text-blue-100 text-xs sm:text-sm mt-1 font-medium"><?= sanitize($stat['stat_label']) ?></p>
+            </div>
+            <?php endforeach; ?>
           </div>
-          <?php endforeach; ?>
+
+          <?php if (!empty($hero_banners) && count($hero_banners) > 1): ?>
+          <div class="flex items-center gap-2 bg-black/30 backdrop-blur-md px-3.5 py-2 rounded-full border border-white/15 self-start sm:self-end">
+            <?php foreach ($hero_banners as $idx => $banner): ?>
+              <button type="button" class="hero-bg-dot h-2 rounded-full transition-all <?= $idx === 0 ? 'w-6 bg-yellow-400' : 'w-2 bg-white/50 hover:bg-white/80' ?>" data-slide="<?= $idx ?>" aria-label="Slide <?= $idx + 1 ?>"></button>
+            <?php endforeach; ?>
+          </div>
+          <?php endif; ?>
         </div>
       </div>
       
       <!-- Wave divider -->
-      <div class="absolute bottom-0 left-0 w-full">
+      <div class="absolute bottom-0 left-0 w-full z-10 pointer-events-none">
         <svg viewbox="0 0 1440 120" fill="none" xmlns="http://www.w3.org/2000/svg" preserveaspectratio="none" style="display:block;width:100%;height:60px;">
           <path d="M0,60 C360,120 1080,0 1440,60 L1440,120 L0,120 Z" fill="white" />
         </svg>
@@ -317,54 +390,18 @@ $footer_programs = array_slice(get_programs(), 0, 5);
         <!-- Tab Content -->
         <div id="tab-content" class="mt-8">
           <!-- Akademik -->
-          <div id="tab-akademik" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
-            <?php foreach($programs_akademik as $p): ?>
-            <div class="bg-white rounded-2xl p-6 card-hover border border-gray-100">
-              <div class="w-12 h-12 rounded-xl <?= $p['icon_bg'] ?> flex items-center justify-center mb-4">
-                <?php if($p['emoji']): ?>
-                  <?= $p['emoji'] ?>
-                <?php else: ?>
-                  <?= svg_icon($p['icon'], 'w-6 h-6 ' . $p['icon_color']) ?>
-                <?php endif; ?>
-              </div>
-              <h3 class="font-bold text-gray-900"><?= sanitize($p['title']) ?></h3>
-              <p class="text-gray-500 text-sm mt-2"><?= sanitize($p['description']) ?></p>
-            </div>
-            <?php endforeach; ?>
+          <div id="tab-akademik" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+            <?php foreach($programs_akademik as $p) echo render_program_card($p); ?>
           </div>
           
           <!-- Ekskul -->
-          <div id="tab-ekskul" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-5 hidden">
-            <?php foreach($programs_ekskul as $p): ?>
-            <div class="bg-white rounded-2xl p-6 card-hover border border-gray-100">
-              <div class="w-12 h-12 rounded-xl <?= $p['icon_bg'] ?> flex items-center justify-center mb-4 text-xl">
-                <?php if(!empty($p['emoji'])): ?>
-                  <?= $p['emoji'] ?>
-                <?php else: ?>
-                  <?= svg_icon($p['icon'], 'w-6 h-6 ' . $p['icon_color']) ?>
-                <?php endif; ?>
-              </div>
-              <h3 class="font-bold text-gray-900"><?= sanitize($p['title']) ?></h3>
-              <p class="text-gray-500 text-sm mt-2"><?= sanitize($p['description']) ?></p>
-            </div>
-            <?php endforeach; ?>
+          <div id="tab-ekskul" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6 hidden">
+            <?php foreach($programs_ekskul as $p) echo render_program_card($p); ?>
           </div>
           
           <!-- Fasilitas -->
-          <div id="tab-fasilitas" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-5 hidden">
-            <?php foreach($programs_fasilitas as $p): ?>
-            <div class="bg-white rounded-2xl p-6 card-hover border border-gray-100">
-              <div class="w-12 h-12 rounded-xl <?= $p['icon_bg'] ?> flex items-center justify-center mb-4 text-xl">
-                <?php if(!empty($p['emoji'])): ?>
-                  <?= $p['emoji'] ?>
-                <?php else: ?>
-                  <?= svg_icon($p['icon'], 'w-6 h-6 ' . $p['icon_color']) ?>
-                <?php endif; ?>
-              </div>
-              <h3 class="font-bold text-gray-900"><?= sanitize($p['title']) ?></h3>
-              <p class="text-gray-500 text-sm mt-2"><?= sanitize($p['description']) ?></p>
-            </div>
-            <?php endforeach; ?>
+          <div id="tab-fasilitas" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6 hidden">
+            <?php foreach($programs_fasilitas as $p) echo render_program_card($p); ?>
           </div>
         </div>
       </div>
@@ -420,27 +457,32 @@ $footer_programs = array_slice(get_programs(), 0, 5);
               $is_long = count($words) > 20;
               $short_msg = $is_long ? implode(' ', array_slice($words, 0, 20)) . '...' : $t['message'];
             ?>
-            <div class="snap-center shrink-0 w-[85vw] sm:w-[calc(50%-12px)] lg:w-[calc(33.333%-16px)] <?= $bg ?> rounded-2xl p-6 card-hover relative overflow-hidden" data-index="<?= $index ?>">
-              <div class="absolute top-4 right-4 text-5xl opacity-10 font-serif">"</div>
-              <div class="flex items-center gap-3 mb-4">
-                <div class="w-11 h-11 rounded-full <?= $ibg ?> flex items-center justify-center font-bold text-sm shrink-0">
+            <div class="snap-center shrink-0 w-[88vw] sm:w-[calc(50%-12px)] lg:w-[calc(33.333%-16px)] <?= $bg ?> rounded-2xl p-6 card-hover relative overflow-hidden" data-index="<?= $index ?>">
+              <div class="absolute top-3 right-4 text-5xl opacity-10 font-serif pointer-events-none">"</div>
+              <div class="flex items-start gap-4">
+                <?php if (!empty($t['photo_path'])): ?>
+                <img src="<?= sanitize($t['photo_path']) ?>" loading="lazy" alt="<?= sanitize($t['name']) ?>" class="w-16 h-16 sm:w-20 sm:h-20 rounded-full object-cover border-2 border-white/50 shadow-md shrink-0">
+                <?php else: ?>
+                <div class="w-16 h-16 sm:w-20 sm:h-20 rounded-full <?= $ibg ?> flex items-center justify-center font-bold text-lg sm:text-xl shadow-md shrink-0">
                   <?= sanitize($t['initials']) ?>
                 </div>
-                <div>
-                  <p class="font-bold text-sm <?= $ncol ?> truncate"><?= sanitize($t['name']) ?></p>
+                <?php endif; ?>
+                <div class="min-w-0 flex-1">
+                  <p class="font-bold text-sm sm:text-base <?= $ncol ?> truncate"><?= sanitize($t['name']) ?></p>
                   <p class="<?= $tcol ?> text-xs truncate"><?= sanitize($t['role']) ?></p>
+                  <div class="flex gap-0.5 mt-1 mb-2.5 text-sm <?= $scol ?>">
+                    <?php for($i=0; $i<$t['rating']; $i++) echo '★'; ?>
+                  </div>
+                  <p class="<?= $mcol ?> text-sm leading-relaxed"><?= sanitize($short_msg) ?></p>
+                  <?php if($is_long): ?>
+                  <div class="hidden" id="full-testi-<?= $index ?>"><?= sanitize($t['message']) ?></div>
+                  <div class="hidden" id="name-testi-<?= $index ?>"><?= sanitize($t['name']) ?></div>
+                  <div class="hidden" id="role-testi-<?= $index ?>"><?= sanitize($t['role']) ?></div>
+                  <div class="hidden" id="initials-testi-<?= $index ?>"><?= sanitize($t['initials']) ?></div>
+                  <div class="hidden" id="photo-testi-<?= $index ?>"><?= sanitize($t['photo_path'] ?? '') ?></div>
+                  <button onclick="openDetailTestimoni(<?= $index ?>)" class="text-xs font-bold mt-2 hover:underline opacity-85 hover:opacity-100 <?= $ncol ?>">Selengkapnya</button>
+                  <?php endif; ?>
                 </div>
-              </div>
-              <p class="<?= $mcol ?> text-sm leading-relaxed"><?= sanitize($short_msg) ?></p>
-              <?php if($is_long): ?>
-              <div class="hidden" id="full-testi-<?= $index ?>"><?= sanitize($t['message']) ?></div>
-              <div class="hidden" id="name-testi-<?= $index ?>"><?= sanitize($t['name']) ?></div>
-              <div class="hidden" id="role-testi-<?= $index ?>"><?= sanitize($t['role']) ?></div>
-              <div class="hidden" id="initials-testi-<?= $index ?>"><?= sanitize($t['initials']) ?></div>
-              <button onclick="openDetailTestimoni(<?= $index ?>)" class="text-xs font-bold mt-2 hover:underline opacity-80 hover:opacity-100 <?= $ncol ?>">Selengkapnya</button>
-              <?php endif; ?>
-              <div class="flex gap-1 mt-4 <?= $scol ?>">
-                <?php for($i=0; $i<$t['rating']; $i++) echo '★'; ?>
               </div>
             </div>
             <?php endforeach; endif; ?>
@@ -474,7 +516,8 @@ $footer_programs = array_slice(get_programs(), 0, 5);
             <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
           </button>
           <div class="flex items-center gap-4 mb-5">
-            <div id="detail-testimoni-initials" class="w-14 h-14 rounded-full bg-blue-100 text-royal flex items-center justify-center font-bold text-xl shrink-0">
+            <img id="detail-testimoni-photo" src="" alt="" class="w-16 h-16 rounded-full object-cover border-2 border-royal/20 shadow shrink-0 hidden">
+            <div id="detail-testimoni-initials" class="w-16 h-16 rounded-full bg-blue-100 text-royal flex items-center justify-center font-bold text-xl shrink-0">
             </div>
             <div>
               <h4 id="detail-testimoni-name" class="font-bold text-gray-900 text-lg"></h4>
@@ -499,13 +542,30 @@ $footer_programs = array_slice(get_programs(), 0, 5);
           </h2>
         </div>
         <div class="scroll-reveal grid grid-cols-2 lg:grid-cols-4 gap-4 mt-10">
-          <?php foreach($gallery as $g): ?>
-          <div class="group relative rounded-2xl overflow-hidden aspect-square bg-gradient-to-br <?= $g['gradient_from'] ?> <?= $g['gradient_to'] ?> card-hover cursor-pointer" onclick="openPublicGalleryPhotos(<?= $g['id'] ?>)">
-            <div class="absolute inset-0 flex flex-col items-center justify-center <?= $g['text_color'] ?> p-4 text-center">
-              <?= svg_icon($g['icon'], 'w-10 h-10 mb-2 group-hover:scale-110 transition-transform ' . $g['icon_color']) ?>
-              <p class="font-bold text-sm"><?= sanitize($g['title']) ?></p>
-              <p class="<?= $g['subtitle_color'] ?> text-xs mt-1"><?= sanitize($g['subtitle']) ?></p>
-            </div>
+          <?php foreach($gallery as $g):
+            $coverImg = $g['resolved_cover'] ?? ($g['cover_photo'] ?? '');
+            $photoCount = (int)($g['photo_count'] ?? 0);
+          ?>
+          <div class="group relative rounded-2xl overflow-hidden aspect-square bg-gradient-to-br <?= sanitize($g['gradient_from'] ?: 'from-royal') ?> <?= sanitize($g['gradient_to'] ?: 'to-blue-600') ?> card-hover cursor-pointer shadow-sm" onclick="openPublicGalleryPhotos(<?= (int)$g['id'] ?>)">
+            <?php if (!empty($coverImg)): ?>
+              <img src="<?= sanitize($coverImg) ?>" loading="lazy" alt="<?= sanitize($g['title']) ?>" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+              <div class="absolute inset-0 bg-gradient-to-t from-black/85 via-black/25 to-transparent"></div>
+              <?php if ($photoCount > 0): ?>
+              <span class="absolute top-3 right-3 bg-black/50 backdrop-blur-sm text-white text-[11px] font-semibold px-2.5 py-1 rounded-full flex items-center gap-1">
+                <?= svg_icon('camera', 'w-3.5 h-3.5') ?> <?= $photoCount ?> Foto
+              </span>
+              <?php endif; ?>
+              <div class="absolute bottom-0 left-0 right-0 p-4 text-white text-left">
+                <p class="font-bold text-sm sm:text-base leading-snug line-clamp-1"><?= sanitize($g['title']) ?></p>
+                <p class="text-white/80 text-xs mt-0.5 line-clamp-1"><?= sanitize($g['subtitle']) ?></p>
+              </div>
+            <?php else: ?>
+              <div class="absolute inset-0 flex flex-col items-center justify-center <?= sanitize($g['text_color'] ?: 'text-white') ?> p-4 text-center">
+                <?= svg_icon($g['icon'] ?: 'camera', 'w-10 h-10 mb-2 group-hover:scale-110 transition-transform ' . sanitize($g['icon_color'] ?: 'text-yellow-400')) ?>
+                <p class="font-bold text-sm"><?= sanitize($g['title']) ?></p>
+                <p class="<?= sanitize($g['subtitle_color'] ?: 'text-blue-200') ?> text-xs mt-1"><?= sanitize($g['subtitle']) ?></p>
+              </div>
+            <?php endif; ?>
           </div>
           <?php endforeach; ?>
         </div>
@@ -572,6 +632,12 @@ $footer_programs = array_slice(get_programs(), 0, 5);
           </div>
           <?php endforeach; ?>
         </div>
+
+        <div class="text-center mt-12 scroll-reveal">
+          <a href="berita.php" class="inline-flex items-center gap-2 bg-royal hover:bg-blue-800 text-white font-bold text-sm px-7 py-3.5 rounded-full shadow-lg shadow-royal/25 hover:-translate-y-0.5 transition-all">
+            Lihat Semua Berita <?= svg_icon('arrow-right', 'w-4 h-4') ?>
+          </a>
+        </div>
       </div>
     </section>
     <?php endif; ?>
@@ -593,9 +659,15 @@ $footer_programs = array_slice(get_programs(), 0, 5);
             <?= sanitize($settings['cta_description'] ?? '') ?>
           </p>
           <div class="flex flex-wrap justify-center gap-4 mt-8">
+            <?php if ($cta_safe_url): ?>
+            <a href="<?= $cta_safe_url ?>" target="_blank" rel="noopener noreferrer" class="btn-primary anim-pulse-glow text-royal font-bold text-base px-8 py-4 rounded-full inline-flex items-center gap-2">
+              <?= sanitize($cta_text) ?> <?= svg_icon('arrow-right', 'w-5 h-5') ?>
+            </a>
+            <?php else: ?>
             <button onclick="document.getElementById('kontak').scrollIntoView({behavior:'smooth'})" class="btn-primary anim-pulse-glow text-royal font-bold text-base px-8 py-4 rounded-full flex items-center gap-2">
-              <?= sanitize($settings['cta_button_text'] ?? '') ?> <?= svg_icon('arrow-right', 'w-5 h-5') ?>
+              <?= sanitize($cta_text) ?> <?= svg_icon('arrow-right', 'w-5 h-5') ?>
             </button>
+            <?php endif; ?>
           </div>
         </div>
       </div>
@@ -784,8 +856,19 @@ $footer_programs = array_slice(get_programs(), 0, 5);
           <svg class="w-5 h-5" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M4.293 4.293a1 1 0 011.414 0L10 8.586l4.293-4.293a1 1 0 111.414 1.414L11.414 10l4.293 4.293a1 1 0 01-1.414 1.414L10 11.414l-4.293 4.293a1 1 0 01-1.414-1.414L8.586 10 4.293 5.707a1 1 0 010-1.414z" clip-rule="evenodd"/></svg>
         </button>
       </div>
-      <form id="form-testimoni-publik" class="p-6">
+      <form id="form-testimoni-publik" class="p-6" enctype="multipart/form-data">
         <div class="space-y-4">
+          <div class="flex items-center gap-4 p-3 bg-gray-50 rounded-2xl border border-gray-100">
+            <div class="w-16 h-16 rounded-full bg-royal/10 text-royal flex items-center justify-center overflow-hidden shrink-0 border-2 border-royal/20">
+              <img id="publik-testi-photo-preview" src="" alt="Preview" class="w-full h-full object-cover hidden">
+              <span id="publik-testi-photo-placeholder"><?= svg_icon('camera', 'w-6 h-6') ?></span>
+            </div>
+            <div class="flex-1 min-w-0">
+              <label class="block text-sm font-semibold text-gray-700 mb-1">Foto Profil (Opsional)</label>
+              <input id="publik-testi-photo" type="file" name="photo" accept="image/*" class="w-full text-xs text-gray-500 file:mr-3 file:py-1.5 file:px-3 file:rounded-full file:border-0 file:text-xs file:font-semibold file:bg-royal/10 file:text-royal hover:file:bg-royal/20 cursor-pointer">
+              <p class="text-[11px] text-gray-400 mt-1">Foto akan tampil berbentuk lingkaran di samping testimoni Anda (maks 3MB).</p>
+            </div>
+          </div>
           <div>
             <label class="block text-sm font-semibold text-gray-700 mb-1">Nama Lengkap <span class="text-red-500">*</span></label>
             <input type="text" name="name" required placeholder="Contoh: Budi Santoso" class="w-full px-4 py-3 border border-gray-200 rounded-xl focus:border-royal focus:ring-2 focus:ring-royal/20 outline-none text-sm transition-all">
